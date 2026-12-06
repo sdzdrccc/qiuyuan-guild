@@ -114,6 +114,7 @@ const RETIRED = {
   elemPen: '2026-11-16 大人裁「元素穿透」改名「法术穿透」→ magPen（ADR-0049 补登记）',
   qydl_equip_attr_pool_config: '2026-11-17 大人「两池合并」：整表并入 `qydl_attr_pool_config`（装备与法宝共用一张池 · dalu T-0217）',
   qydl_artifact_affix_pool_config: '2026-11-17 大人「两池合并」：整表并入 `qydl_attr_pool_config`（法宝词条候选改由统一池按 groupToDirection 派生 · dalu T-0217）',
+  qydl_equip_quality_mult_config: '2026-11-18 大人「每个品阶一个范围，随机属性数值」：词条数值改由 `qydl_affix_grade_range_config` 的品阶区间随机派生；倍率（一个点值）与区间（一段范围）不并存 ⇒ 整表删除（dalu `T-0229`）',
 };
 
 /**

@@ -207,6 +207,8 @@
 
 | **X-0090** | ★ **列名归一收口**（2026-11-17 · 大人「开工」，承接 `T-0223` 审计）：配置表 `attack_kind`/`skill_kind`/`value_kind` → **`*_type`**、`cast_time` → **`cast_sec`**；DB `qydl_role_equip_affix` / `qydl_role_artifact_affix` 的 `value_kind` → `value_type`（迁移 `0026`）；Go 字段与约 60 处引用同批改。依据 = 2026-10-26 裁定「类别一律 `*_type`」＋`0009` 只收了 DB 的漏网。`protocol-contract` v0.20→**v0.21**（§6.1/§6.3 列名提法）。 | 大人 | `qiuyuan-guild`（协议正文 ＋ 本记录）／`qiuyuan-dalu`（配置/迁移/代码/文档 · `T-0224`） | 判据执行收口（非新裁定） | `已完成`（待大人复核） | [reviews/X-0090.md](../reviews/X-0090.md) |
 
+| **X-0091** | ★ **受理 dalu `T-0229`：退役表登记**（2026-11-18 大人「每个品阶一个范围，随机属性数值」）：装备词条数值改由 `qydl_affix_grade_range_config` 的品阶区间随机派生，`qydl_equip_quality_mult_config`（单点倍率）与区间不并存 ⇒ 整表删除。guild `check-identifiers.js` 的 `RETIRED` 补一行；**契约零改动、判据一字未改**。 | 大人 | `qiuyuan-guild`（门禁登记 ＋ 本记录）／`qiuyuan-dalu`（T-0229） | 下游表退役受理（非契约） | `已完成`（待大人复核） | [reviews/X-0091.md](../reviews/X-0091.md) |
+
 ---
 
 ## 附：本表的维护纪律
