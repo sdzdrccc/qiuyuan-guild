@@ -211,6 +211,8 @@
 
 | **X-0092** | ★ **功法/法术 P0：动作与新表登记待追认**（2026-12-13 · 大人裁定新体系）：新动作 `breakthrough_technique`（＋下行 `technique_breakthrough`）、待做 `equip_technique` / `get_technique_detail`；`techniques` 下行包删 `affixes`、加阶品/熟练度/成功率等 9 字段；5 张未建表进 `PLANNED`（`qydl_role_technique_slot` / `qydl_technique_advance_config` / `qydl_technique_advance_source_config` / `qydl_technique_relation_config` / `qydl_spell_grade_config`）。★ **`contracts/` 一字未动**（契约变更待追认后按 L3 另开）。 | 大人 | `qiuyuan-guild`（提案 ＋ PLANNED ＋ 本记录）／`qiuyuan-dalu`（T-0262 实现 · `TECHNIQUE-SPELL-SYSTEM.md`） | 契约缺口提案（ADR-0053 前置；契约未改） | `进行中`（待上游/大人追认） | [reviews/X-0092.md](../reviews/X-0092.md) |
 
+| **X-0093** | ★ **移除已建表的过期豁免**（2026-12-13）：dalu 法术批已建 `qydl_spell_grade_config`（7 行）⇒ 从 `check-identifiers.js` 的 `PLANNED` 删除该行，T20 不再报「过期豁免」；同批为 dalu 已推送提交 `12a60a0` 的补记 `T-0263` 在 `WAIVED.commits` 留证（记录晚于提交 · 禁强推 main）。**契约与判据口径未改**。 | 大人 | `qiuyuan-guild`（门禁花名册 ＋ 记录）／`qiuyuan-dalu`（T-0263 补记） | 门禁花名册维护（非契约） | `已完成` | [reviews/X-0093.md](../reviews/X-0093.md) |
+
 ---
 
 ## 附：本表的维护纪律

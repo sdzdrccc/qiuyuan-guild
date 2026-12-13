@@ -142,7 +142,6 @@ const PLANNED = {
   qydl_technique_advance_config: '进阶阶段（9 行 · 燚火九转专用）· 同上 §11 · 未建（P1）',
   qydl_technique_advance_source_config: '进阶源类型枚举（9 类可扩充）· 同上 §11 · 未建（P1）',
   qydl_technique_relation_config: '功法互补加成（只保留 relation_type=3）· 同上 §11 · 未建（P1）',
-  qydl_spell_grade_config: '法术阶参数（7 行）· 同上 §11 · 未建（P0 余项）',
 };
 
 /**
