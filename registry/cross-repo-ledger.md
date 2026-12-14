@@ -217,6 +217,8 @@
 
 | **X-0095** | ★ **功法位 6 类 / 突破必成 / `is_main` 删除 / 器灵不产属性**（2026-12-14，修正 `X-0094` 口径）：位表收为 6 类（主修/辅修/身法/遁法/神识/炼体，每类 1 位，无位系数、无副不逾主），开放境界扩 `open_realm` ＋ `open_layer`（身法 1/5，其余原值）；突破改为「熟练度满 ＋ 感悟度满 ＋ 灵力 ＋ 材料 ⇒ 必成」，删成功率/失败/反噬；`techniques` 下行删 `status/breakthroughFailCount/breakthroughRatePpm`、加 `masteryCap`；`technique_breakthrough` 删 `ratePpm/failCount/forced`；DB 删失败三列（`0039`）与 `is_main`（`0040`）；器灵改为**不产任何属性**、唯一收益为「减少本法宝耗神识法术的神识消耗」（器灵等级 × 每级减耗，上限 30%，P2 才生效）。**`contracts/` 一字未动**，契约变更待追认。 | 大人 | `qiuyuan-guild`（提案 ＋ 台账）／`qiuyuan-dalu`（T-0268 / T-0269 实现） | 契约缺口 ＋ 设定口径追认 | `进行中`（待上游/大人追认） | [reviews/X-0095.md](../reviews/X-0095.md) |
 
+| **X-0096** | ★ **法术四类 / 禁术代价表 / 功法位全炼气开放**（2026-12-14）：`qydl_spell_def_config` 新增 `spell_category`（1 普通 / 2 秘术 / 3 禁术 / 4 神通），功法重数只允许解锁普通法术；新建 `qydl_spell_cost_config`（`spell_id / cost_type 1~6 / cost_value / cost_scale 1~4 / cost_timing 1~4 / cap_value / insufficient`），禁术必须有代价、普通法术与神通不得有；施放语义：起手预检（不足不扣灵力不进冷却）、命中时扣、结算后扣，因果与持续属 P1/P2。六位 `open_realm` 一律 1，`open_layer` 暂定 1/1/2/3/5/7。**`contracts/` 一字未动**，契约变更待追认。 | 大人 | `qiuyuan-guild`（提案 ＋ 台账）／`qiuyuan-dalu`（T-0271 实现） | 契约缺口提案（新字段 ＋ 新实体；契约未改） | `进行中`（待上游/大人追认） | [reviews/X-0096.md](../reviews/X-0096.md) |
+
 ---
 
 ## 附：本表的维护纪律
