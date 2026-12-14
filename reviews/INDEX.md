@@ -3,7 +3,7 @@
 > ★ **本文件是视图，不是第二真源** —— 由 `scripts/gen-review-index.js` 生成，**不得手工编辑**。
 > 要改内容请改 `reviews/` 下的正文，然后重跑生成器（`node scripts/gen-review-index.js --write`）。
 >
-> 真源：审阅记录 `reviews/X-*.md`（91 篇） · 内部源材料 `reviews/work/`（23 份报告 / 5 个 agent 文件夹） · 外部源材料 `reviews/ext/`（0 份报告 / 0 个来源文件夹）
+> 真源：审阅记录 `reviews/X-*.md`（92 篇） · 内部源材料 `reviews/work/`（23 份报告 / 5 个 agent 文件夹） · 外部源材料 `reviews/ext/`（0 份报告 / 0 个来源文件夹）
 > 一行一事的台账仍在 `registry/cross-repo-ledger.md`（那边管**跨库交付**，这里管**目录视图**）。
 
 ## 一、审阅记录（`reviews/X-*.md`）
@@ -101,6 +101,7 @@
 | [`X-0091`](X-0091.md) | X-0091 受理 dalu `T-0229`：退役表 `qydl_equip_quality_mult_config` 登记 | 已完成（待大人复核） |
 | [`X-0092`](X-0092.md) | X-0092 功法/法术 P0：新动作与新表登记（breakthrough / equip 等）待上游追认 | 进行中（提案已出，契约未改） |
 | [`X-0093`](X-0093.md) | X-0093 —— 移除已建表 `qydl_spell_grade_config` 的 PLANNED 豁免（T20 过期豁免） | 已完成 |
+| [`X-0094`](X-0094.md) | X-0094 —— 功法位装配 / 卸下 / 功法详情三个动作提案（`qydl_role_technique_slot` 转正） | 进行中（提案已出，契约未改） |
 
 ## 二、内部源材料（一 agent 一文件夹 · `reviews/work/`）
 

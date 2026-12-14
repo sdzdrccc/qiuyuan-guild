@@ -213,6 +213,8 @@
 
 | **X-0093** | ★ **移除已建表的过期豁免**（2026-12-13）：dalu 法术批已建 `qydl_spell_grade_config`（7 行）⇒ 从 `check-identifiers.js` 的 `PLANNED` 删除该行，T20 不再报「过期豁免」；同批为 dalu 已推送提交 `12a60a0` 的补记 `T-0263` 在 `WAIVED.commits` 留证（记录晚于提交 · 禁强推 main）。**契约与判据口径未改**。 | 大人 | `qiuyuan-guild`（门禁花名册 ＋ 记录）／`qiuyuan-dalu`（T-0263 补记） | 门禁花名册维护（非契约） | `已完成` | [reviews/X-0093.md](../reviews/X-0093.md) |
 
+| **X-0094** | ★ **功法位装配/卸下/详情动作提案**（2026-12-14）：dalu 建 `qydl_role_technique_slot`（迁移 `0038`）并实现 `equip_technique` / `unequip_technique` / `get_technique_detail`（＋下行 `technique_detail`）；`techniques` 下行包增 `slotType` / `slotIndex`，`canAdvance` / `canDerive` 改按位开关。辅修 3 位炼气全开、40%、可突破、无进阶/推衍；`is_main` 降为兼容缓存。guild 侧从 `PLANNED` 移出已建表；**`contracts/` 一字未动**，契约变更待追认。 | 大人 | `qiuyuan-guild`（提案 ＋ 花名册 ＋ 本记录）／`qiuyuan-dalu`（T-0266 实现） | 契约缺口提案（表转正；契约未改） | `进行中`（待上游/大人追认） | [reviews/X-0094.md](../reviews/X-0094.md) |
+
 ---
 
 ## 附：本表的维护纪律

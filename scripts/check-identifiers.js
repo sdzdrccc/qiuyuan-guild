@@ -138,7 +138,6 @@ const PLANNED = {
   qydl_artifact_forge_recipe_config: '法宝器方 · 同上 · 未建',
   qydl_artifact_spirit_config: '法宝器灵 · 同上 · 未建',
   qydl_artifact_skill_config: '法宝技能 · 同上 · 未建',
-  qydl_role_technique_slot: '角色功法位（主修 1 / 辅修 3 / 心法·身法·遁法·神识·秘术 各 1）· TECHNIQUE-SPELL-SYSTEM §11 · 未建（2026-12-13 T-0262）',
   qydl_technique_advance_config: '进阶阶段（9 行 · 燚火九转专用）· 同上 §11 · 未建（P1）',
   qydl_technique_advance_source_config: '进阶源类型枚举（9 类可扩充）· 同上 §11 · 未建（P1）',
   qydl_technique_relation_config: '功法互补加成（只保留 relation_type=3）· 同上 §11 · 未建（P1）',
