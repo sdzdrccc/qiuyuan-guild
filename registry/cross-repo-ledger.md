@@ -215,6 +215,8 @@
 
 | **X-0094** | ★ **功法位装配/卸下/详情动作提案**（2026-12-14）：dalu 建 `qydl_role_technique_slot`（迁移 `0038`）并实现 `equip_technique` / `unequip_technique` / `get_technique_detail`（＋下行 `technique_detail`）；`techniques` 下行包增 `slotType` / `slotIndex`，`canAdvance` / `canDerive` 改按位开关。辅修 3 位炼气全开、40%、可突破、无进阶/推衍；`is_main` 降为兼容缓存。guild 侧从 `PLANNED` 移出已建表；**`contracts/` 一字未动**，契约变更待追认。 | 大人 | `qiuyuan-guild`（提案 ＋ 花名册 ＋ 本记录）／`qiuyuan-dalu`（T-0266 实现） | 契约缺口提案（表转正；契约未改） | `进行中`（待上游/大人追认） | [reviews/X-0094.md](../reviews/X-0094.md) |
 
+| **X-0095** | ★ **功法位 6 类 / 突破必成 / `is_main` 删除 / 器灵不产属性**（2026-12-14，修正 `X-0094` 口径）：位表收为 6 类（主修/辅修/身法/遁法/神识/炼体，每类 1 位，无位系数、无副不逾主），开放境界扩 `open_realm` ＋ `open_layer`（身法 1/5，其余原值）；突破改为「熟练度满 ＋ 感悟度满 ＋ 灵力 ＋ 材料 ⇒ 必成」，删成功率/失败/反噬；`techniques` 下行删 `status/breakthroughFailCount/breakthroughRatePpm`、加 `masteryCap`；`technique_breakthrough` 删 `ratePpm/failCount/forced`；DB 删失败三列（`0039`）与 `is_main`（`0040`）；器灵改为**不产任何属性**、唯一收益为「减少本法宝耗神识法术的神识消耗」（器灵等级 × 每级减耗，上限 30%，P2 才生效）。**`contracts/` 一字未动**，契约变更待追认。 | 大人 | `qiuyuan-guild`（提案 ＋ 台账）／`qiuyuan-dalu`（T-0268 / T-0269 实现） | 契约缺口 ＋ 设定口径追认 | `进行中`（待上游/大人追认） | [reviews/X-0095.md](../reviews/X-0095.md) |
+
 ---
 
 ## 附：本表的维护纪律
