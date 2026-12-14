@@ -322,7 +322,7 @@ if (process.argv.includes('--self-test')) {
     ['AGL', '缺该字段 → null', headerField(SAMPLE, '发起方') === null, true],
     ['AGL', '★ 执行者多角色 → 全部取出（一份记录展开成多行）', rolesOf('`arch`（a）+ `ledger`（记录）').join(',') === 'arch,ledger', true],
     ['AGL', '★ 同一角色重复 → 去重', rolesOf('`arch` + `arch`').join(',') === 'arch', true],
-    ['AGL', '非标识符（含点 / 斜杠）**不**当角色', rolesOf('`docs/GLOSSARY.md`').join(',') === '', true],
+    ['AGL', '非标识符（含点 / 斜杠）**不**当角色', rolesOf('`docs/project/GLOSSARY.md`').join(',') === '', true],
     ['AGL', '空执行者 → 空数组（交由 C1 报，本视图不臆造）', rolesOf('').length === 0, true],
     ['AGL', '★ 反引号仓名（`gbe-studio`）**不**当角色（X-0032 G-9：X-0031 曾被归错 agent）', rolesOf('经授权直接改上游 `gbe-studio` / `gbe-assets`').join(',') === '', true],
     ['AGL', '★ 词表外标识符（`WorkBuddy`）不当角色 —— 新角色须先登记进 AGENT_ROLES', rolesOf('`WorkBuddy`（AI 助手）').join(',') === '', true],

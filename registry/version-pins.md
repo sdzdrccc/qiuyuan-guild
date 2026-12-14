@@ -21,7 +21,7 @@
 | `data-contract` | **v0.20** | `contracts/data-contract.md` |
 | `asset-ref-contract` | **v0.2** | `contracts/asset-ref-contract.md` |
 | `gbe-studio` | **v0.9.7** | `../gbe-studio/VERSION` |
-| `gbe-assets` | **v0.9.6** | `../gbe-assets/VERSION` |
+| `gbe-assets` | **v0.9.7** | `../gbe-assets/VERSION` |
 | `qiuyuan-dalu` | **`3bbf9a7`** | 该仓 git HEAD（★ **提交哈希，不是版本号** —— 见 §三） |
 
 ★ **登记时间**：2026-10-27　|　★ **登记人**：`review`（`X-0063` / `X-0064`：GBE 双仓版本钉落后 2~3 版，本轮按 `VERSION` 实测更正）
@@ -36,6 +36,7 @@
 ★ 2026-11-17 `X-0084`（神识属性改造批 · **ADR-0049**）⇒ `data-contract` v0.15 → **v0.16**、`protocol-contract` v0.14 → **v0.15**（同一批两面，判据 A 同条）。
 ★ 2026-10-27 `X-0075`（神识境界段收成单字段并搬进总表 · **ADR-0045**）⇒ `data-contract` v0.13 → **v0.14**、`protocol-contract` v0.12 → **v0.13**（同一批两面，判据 A 同条）。★ 另：`X-0073` 那批当时把头部版本号升到了 v0.13 却**漏登本表与变更台账行** —— 本卡随批补齐（补记行见 `data-contract` §变更记录 v0.13）。
 ★ **兄弟仓版本钉**：2026-10-27 `X-0074` 尾随 GBE 发版更新 —— `gbe-assets` **v0.9.6** · `gbe-studio` **v0.9.7**（`check-version-pins` 的 P6 行按 `VERSION` 实读核对）。
+★ **兄弟仓版本钉**：2026-12-15 `X-0097` 尾随 GBE 发版更新 —— `gbe-assets` **v0.9.7**（端口台账登记 qiuyuan 9900 段）· `gbe-studio` **v0.9.7**。
 
 > ★★ **为什么表里只有 4 行，而生态是 6 仓**（★ 判据，别当成漏了）：
 > · **`虬渊大陆`（设定真源）与 `ue-ai-ops`（UE 经验仓）不登记** —— ★ 它们**没有"版本轴"**：

@@ -314,7 +314,7 @@ node scripts/install-hooks.js     # → core.hooksPath = scripts/hooks ⇒ 每�
 | 适用范围 | 写到哪 |
 |---|---|
 | ★★ **换个 UE 工程 / 换台机器照样成立** | ★★ **`ue-ai-ops`**（★ **唯一维护点**） |
-| ★ **只对"本项目"成立**（引擎版本 · 项目路径 · 本项目约定） | ★ 留在**本仓**或 `qiuyuan-dalu/docs/PITFALLS.md` |
+| ★ **只对"本项目"成立**（引擎版本 · 项目路径 · 本项目约定） | ★ 留在**本仓**或 `qiuyuan-dalu/docs/project/PITFALLS.md` |
 | ★ **只对某一次任务成立** | ★ **不提炼** —— ★ 留在那张 `T-*` 卡里就够 |
 
 > ★★ **一句话判据**：**「换个工程，这条还算数吗？」** —— ★ 算 ⇒ `ue-ai-ops`；★ 不算 ⇒ 项目侧。

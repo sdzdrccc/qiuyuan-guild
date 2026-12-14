@@ -71,7 +71,7 @@
 | ADR-0046 | **寿元进一级面板**：协议 §3.3.1 新增 `life` / `lifeMax`（年 · 剩余与上限，上限取 §4.2 `RealmConfig.life_max_years`）· **销 §8「寿元是否进一级面板」待办** · `attackSpeed` / `castSpeed` 语义从「M1 无来源 ⇒ null」改「**系数，基准 1.00**」，加成来源 = 功法 / 法宝（两条线都未落地 ⇒ M1 恒 1.00） | `accepted` | 2026-10-27 | 大人「寿元进一级面板，攻速／施法速度按 1.00 开始算，功法和法宝加成」 |
 | ADR-0047 | **引擎锁定 5.8.1 → 5.9.0**：全队锁 **UE 5.9.0**（`F:/zxc/Epic Games/UE_5.9`）· MSVC **≥ 14.44.35211**（本机 14.44.35228 合规）· Windows SDK **≥ 10.0.22621**；**supersede ADR-0010 §六** 的版本锁 | `accepted` | 2026-11-12 | 大人「ue安装了5.9.0我们项目怎么跟进到这个版本」→「直接全量迁到 5.9」 |
 | ADR-0048 | **属性键名以 DB 列为根**：DB/配置列 `snake_case`，协议与词条键 = 同词机械 `camelCase`（`hp_max`→`hpMax`），一次改齐 17 个键 | `accepted` | 2026-11-13 | 大人「按方案 A 执行」「dandu 做为一整个单词不要中间大写了，报文语境字段一起改」 |
-| ADR-0049 | **神识属性改造批**：三路攻击（物/法/神念 · 法术表 `attack_kind` 三值）＋ 神念独立基准列 `psi_atk` ＋ 神魂族（`divineSoul` 只落字段；同日修订：防御键定名 `psiDef`、神魂伤害键删除）＋ 神识族键全量改名（`spiritFocus`/`sp`/`spMax`，英文词根＋通用缩写 · psi = psychic 通用缩写）＋ SP 与神念伤害不挂钩 ＋ 补登记 `elemPen`→`magPen` | `accepted` | 2026-11-17 | 大人 2026-11-16 术语表＋六裁定＋「psychic 为什么不缩写」（下游 `docs/SHENSHI-ATTRIBUTES.md` · 卡 `X-0084`） |
+| ADR-0049 | **神识属性改造批**：三路攻击（物/法/神念 · 法术表 `attack_kind` 三值）＋ 神念独立基准列 `psi_atk` ＋ 神魂族（`divineSoul` 只落字段；同日修订：防御键定名 `psiDef`、神魂伤害键删除）＋ 神识族键全量改名（`spiritFocus`/`sp`/`spMax`，英文词根＋通用缩写 · psi = psychic 通用缩写）＋ SP 与神念伤害不挂钩 ＋ 补登记 `elemPen`→`magPen` | `accepted` | 2026-11-17 | 大人 2026-11-16 术语表＋六裁定＋「psychic 为什么不缩写」（下游 `docs/game-design/SHENSHI-ATTRIBUTES.md` · 卡 `X-0084`） |
 | ADR-0050 | **战斗扩展属性批**：新增六键 —— 吸血率 `lifesteal`（%）· 治疗强度 `healPower`（%，上游叫「治疗加成」）· 治疗量 `healAmount`（点）· 气血/灵力/神识恢复速度 `hpRegen`/`mpRegen`/`spRegen`（点/秒，`spRegen` 派生 = `spMax` × `sp_regen_ppm`）；通用占位键 `regen` 删除（由三条明细取代） | `accepted` | 2026-11-17 | 大人「吸血率、治疗强度、治疗量、气血恢复速度、灵气恢复速度、神识恢复速度。这些属性看能不能加进修士属性和属性池」（下级 `T-0218` · 卡 `X-0087`） |
 | ADR-0051 | **三路穿透 ＋ 道途·因果批**：删 `defBreak`（破防）→ 新增 `physPen`（物理穿透，境界列 `phys_pen` 由 `def_break` 改名、值不动）与 `psiPen`（神念穿透，M1 无来源），与既有 `magPen` 成**三路穿透 —— 各作用于本路、从守方本路防御扣点数、不互串**；道途属性新增 `yinguo`（因果，道途第 11 项） | `accepted` | 2026-11-17 | 大人「破防删掉，新加物理穿透，神念穿透属性，道途属性加因果。改完后的顺序暴击率，暴击伤害，物理穿透，法术穿透，神念穿透。道途属性的顺序气运…道心」（下级 `T-0220` · 卡 `X-0088`） |
 | ADR-0052 | **词条池扩容至全属性**：`qydl_attr_pool_config` 49 → **63 行**，把 `spMax` ＋ 进阶 7 ＋ 道途 6 也开成随机词条；池行序按大人给定清单，`is_affix` 全 1 | `accepted` | 2026-11-17 | 大人「都加进属性池，顺序就按这个」（下级 `T-0222` · 卡 `X-0089`） |
@@ -1049,7 +1049,7 @@ server/
 
 → **套模板只复刻复制规则**（脚本已补 `Content/`）→ 产物**可编译、可开图，但 ini 内容与向导产物不同**。
 故 §3.2 原句「`TemplateDefs.ini` 给出的、**与向导等价**的创建规则」**更正为「只覆盖复制环节」**，并加覆盖范围说明。
-**要「与向导一致」走路线 A**；逐项对照见 `qiuyuan-dalu/docs/UE-PROJECT-SETUP.md`（附录）。
+**要「与向导一致」走路线 A**；逐项对照见 `qiuyuan-dalu/docs/project/UE-PROJECT-SETUP.md`（附录）。
 
 > **判据**：**「套模板」是按规则**复制**一个产物，「向导」是**执行一段程序**生成一个产物** ——
 > 前者只复刻了你**看得见的那部分规则**；程序里的其余步骤（写 ini / 生成工程文件 / 后处理钩子）
@@ -1059,7 +1059,7 @@ server/
 ### 同步
 
 - `docs/PROJECT-STRUCTURE.md` **v1.7 → v1.8**：§3.2 重写 / §3.3 加第 6 项「命令行验证构建」/ §3.4 补注 / §7.2 更正 / §8 / §9
-- `docs/PROJECT-STRUCTURE.md` **v1.8 → v1.9**（**本 ADR §七 附带更正**）：§3.2 路线 B 标为**非向导等价物** + 覆盖范围说明；`qiuyuan-dalu/docs/UE-PROJECT-SETUP.md` 附录同步（含逐项对照表）；`qiuyuan-dalu/tools/ue/create-project.py` 补建 `Content/` 目录
+- `docs/PROJECT-STRUCTURE.md` **v1.8 → v1.9**（**本 ADR §七 附带更正**）：§3.2 路线 B 标为**非向导等价物** + 覆盖范围说明；`qiuyuan-dalu/docs/project/UE-PROJECT-SETUP.md` 附录同步（含逐项对照表）；`qiuyuan-dalu/tools/ue/create-project.py` 补建 `Content/` 目录
 - `docs/DECISIONS.md`：**本 ADR** + 索引行 + **ADR-0010 加部分更正标注**
 - `docs/ENVIRONMENT.md` **v1.2 → v1.3**：补引擎注册与启动方式
 - `docs/MULTI-AGENT-DEV-PLAN.md` **v0.24 → v0.25**：**§14.1e 裁决 27**
@@ -1123,7 +1123,7 @@ M1 **不做四洲出生选择** —— 出身**固定为「北桢洲 · 槐阴�
 ### 未进本台账的一项（留痕）
 
 同一轮大人另定「**GameplayTag 命名一律英文 PascalCase**」（`SpiritRoot.Fire` 式；拼音 / 中文两案**否决**）。
-判为 **dalu 侧实现约定**（管 UE 内标签命名，**不动契约实体名**）→ 落 `qiuyuan-dalu/docs/CREATION-DATA.md` **§5.1**，**不立 ADR**。
+判为 **dalu 侧实现约定**（管 UE 内标签命名，**不动契约实体名**）→ 落 `qiuyuan-dalu/docs/game-design/CREATION-DATA.md` **§5.1**，**不立 ADR**。
 **日后若要升为纪律**（写进 `CONVENTIONS.md` §6.1 命名表），**须回本台账补裁** —— 与 **§7.1 纪律 5**「要么补规则、要么显式登记」同源。
 
 ### 连带影响（已同步，可抽查）
@@ -1132,7 +1132,7 @@ M1 **不做四洲出生选择** —— 出身**固定为「北桢洲 · 槐阴�
 |---|---|
 | `docs/ROADMAP.md` | §2 目标句（四洲出身 → **固定出身** + 出身口径注）／M1 第 **1** 项（**REST → WS + JSON**）／M1 第 **5** 项（**四洲出身 → 固定槐阴村**） |
 | `docs/MULTI-AGENT-DEV-PLAN.md` | **v0.25 → v0.26**；§9 M1 目标句 + 出身口径注；**§14.1f 裁决 28** |
-| `qiuyuan-dalu/docs/CREATION-DATA.md` | 新增 **§3.1**（M1 收敛决定）、**§5.1**（标签命名规范）；§6 缺口表 #1 / #6 / #7 |
+| `qiuyuan-dalu/docs/game-design/CREATION-DATA.md` | 新增 **§3.1**（M1 收敛决定）、**§5.1**（标签命名规范）；§6 缺口表 #1 / #6 / #7 |
 | `registry/cross-repo-ledger.md` | 补 **`X-0014`** |
 | `reviews/X-0014.md` | 本轮记录 |
 
@@ -1158,7 +1158,7 @@ M1 **不做四洲出生选择** —— 出身**固定为「北桢洲 · 槐阴�
 
 ### 背景
 
-M1 施工详案（`qiuyuan-dalu/docs/M1-IMPLEMENTATION.md`）在**六轮裁定**（`A~P` 16 条 + 第六轮 ⑩⑫⑬）中定下了一批口径，
+M1 施工详案（`qiuyuan-dalu/docs/project/M1-IMPLEMENTATION.md`）在**六轮裁定**（`A~P` 16 条 + 第六轮 ⑩⑫⑬）中定下了一批口径，
 但**只落在详案，没同步进契约**。三处实证后果：
 
 | # | 实证 | 出处 |
@@ -1191,7 +1191,7 @@ M1 施工详案（`qiuyuan-dalu/docs/M1-IMPLEMENTATION.md`）在**六轮裁定**
 
 世界观库 `灵根资质品级.md` 的品级表有**两列**：「神通倍率」（`50%~170%`）与「修炼速度」（`−50%~+110%`）。
 
-**自本节起，游戏数值侧由本仓公式取代**（正式规格 = `qiuyuan-dalu/docs/SPIRIT-ROOT-FORMULA.md`）：
+**自本节起，游戏数值侧由本仓公式取代**（正式规格 = `qiuyuan-dalu/docs/game-design/SPIRIT-ROOT-FORMULA.md`）：
 
 ```
 最终值 = 品级值 G × 纯度系数 c + 加法项 add        （G = (anchor × n_eff / C²) ^ p）
@@ -1347,7 +1347,7 @@ M1 施工详案（`qiuyuan-dalu/docs/M1-IMPLEMENTATION.md`）在**六轮裁定**
 | `contracts/data-contract.md` | v0.4 → **v0.5**：§6.2 边界 2（**待裁 → 已裁**）· §6.3 新增**施放前置约束** + 消无定义分支 · §10.1b **勾销**该项（并入 §10.1）· §10.2 新增两条 · 变更记录 |
 | `docs/DECISIONS.md` | 本条 + 「待裁决汇总」**删 M2 那行** + ADR-0019 缺口表第 2 行**只追加**指针 |
 | `reviews/X-0020.md` · `registry/cross-repo-ledger.md` · `registry/agent-log.md` | 本轮记录 / 派生视图 |
-| `qiuyuan-dalu/docs/M1-IMPLEMENTATION.md` · `docs/CREATION-DATA.md` | 状态由「待裁」改「**已裁（ADR-0020）**」 |
+| `qiuyuan-dalu/docs/project/M1-IMPLEMENTATION.md` · `docs/game-design/CREATION-DATA.md` | 状态由「待裁」改「**已裁（ADR-0020）**」 |
 
 > **上游未改**（`虬渊大陆` **只读**）：本条**不是取代上游，是回到上游**。
 > 与 **ADR-0019 ⑦**（本仓公式取代世界观原表）**方向相反** —— 两条并看，
@@ -1904,7 +1904,7 @@ for (const f of fresh) {
 
 ### 裁决
 
-**① 收紧（大人裁定）**：契约**只写逻辑名**，物理落点一律**指针**到 `qiuyuan-dalu/docs/DATA-LAYOUT.md`：
+**① 收紧（大人裁定）**：契约**只写逻辑名**，物理落点一律**指针**到 `qiuyuan-dalu/docs/project/DATA-LAYOUT.md`：
 
 | 原（契约内） | 新（契约内） |
 |---|---|
@@ -2050,7 +2050,7 @@ for (const f of fresh) {
    ★ 契约先按配置原值下发，单位另裁 —— **宁可留一条待裁，不要填一个看起来合理的数**。
 
 **③ 销 §8 一条待办，同时新登记两条**：`armorBreak` 单位 · 寿元是否进一级面板（本清单**未列** `life`，
-★ 因为 §7.1 一级面板 18 项里没有它，而下游 `docs/features/CHARACTER.md:122` 也已自注"不在契约 18 项内"
+★ 因为 §7.1 一级面板 18 项里没有它，而下游 `docs/game-design/features/CHARACTER.md:122` 也已自注"不在契约 18 项内"
 ⇒ 屏上那一行寿元**暂时保留但标"无协议来源"**，等裁）。
 
 ### 连带判据
@@ -2264,7 +2264,7 @@ for (const f of fresh) {
 | ① | `ADR-0023` ③ 定了：**协议层错误 → `error`；业务不成立 → `*_fail`** | `protocol-contract.md` §3.0 与其分工表 |
 | ② | §2.5 / §2.6 九个物品与储物动作**请求体齐、成功下行齐**（`inventory` / `enhance_result` / `drop_result` / `storage`） | `:95-120` `:249-257` |
 | ③ | ★ 但**拒绝侧一行都没登记** —— 战斗有 `spell_fail`、聊天有 `chat_fail`，**物品与储物没有对应物** | 全文 grep `item_fail\|inventory_fail\|storage_fail` → **0 命中** |
-| ④ | 后果不是"少一条消息"，是**服务端只能把"境界不足"和"冷却中"都说成"操作失败"** —— 而 M5 判据 2 要区分的正是这两件事 | dalu `docs/M5-IMPLEMENTATION.md` §6 判据 2 |
+| ④ | 后果不是"少一条消息"，是**服务端只能把"境界不足"和"冷却中"都说成"操作失败"** —— 而 M5 判据 2 要区分的正是这两件事 | dalu `docs/project/M5-IMPLEMENTATION.md` §6 判据 2 |
 
 ### 裁决
 
@@ -2305,12 +2305,12 @@ for (const f of fresh) {
 |---|---|---|
 | **M2** | ★ **体质觉醒「档位概率按灵根分池重写」**（**ADR-0022** 转出的长期正解 —— 需灵根分层数值，M1 无来源） | **ADR-0022** §连带裁定 ／ 契约 `data-contract.md` §10.2 |
 | **M2** | **客户端段协议**：上游 §3.2（**TCP/UDP + Protobuf**）vs 契约 §1（**WS + JSON**）—— 判为「**分阶段**」而非冲突，**须补一句过渡说明** | **ADR-0014** §附带 ／ `protocol-contract.md` §8 |
-| **M5** | ⚠️★★ **装备系统要不要开发**（2026-10-18 大人「还在考虑，放待定」· `ADR-0031` ⑤）——★ 裁定前请先拆词：**"装备槽"现在有三套**（契约 `unequip_item` 5 槽 ／ 角色页「使用法宝」五小类 ／ 上游 12 部位），★ 三套不是同一件事的三种画法 | `contracts/protocol-contract.md` §2.4 ＋ `data-contract.md` §7.1 ＋ dalu `docs/features/CHARACTER.md` §8-2 |
+| **M5** | ⚠️★★ **装备系统要不要开发**（2026-10-18 大人「还在考虑，放待定」· `ADR-0031` ⑤）——★ 裁定前请先拆词：**"装备槽"现在有三套**（契约 `unequip_item` 5 槽 ／ 角色页「使用法宝」五小类 ／ 上游 12 部位），★ 三套不是同一件事的三种画法 | `contracts/protocol-contract.md` §2.4 ＋ `data-contract.md` §7.1 ＋ dalu `docs/game-design/features/CHARACTER.md` §8-2 |
 | ~~M5~~ | ~~**§7 物品域何时展开**（契约长期写「未定义（等 M5）」）~~ —— ✅ **已办**（2026-10-20 大人「登记九表」⇒ **ADR-0033** 展开为十个逻辑实体）；★ **本行只记销账，装备侧那三行仍挂 deferred** | `data-contract.md` §7.0 ／ `reviews/X-0058.md` |
 | **M5** | ⚠️★ **品质改判只落轨道 1 ⇒ 四张表留六档**（丹药称谓 / 妖兽资质 / 储物容量倍率 / 掉落概率 均**无「地品」行**· 大人 2026-10-20 裁「只改物品，别的不动」）⇒ 放开时要上游补**四行数值 ＋ 一个新称谓**，★ 本仓不代填 | `data-contract.md` §7.3 口径 3 ／ §10.1b ／ 设定库 `00-总览/设定冲突与待确认.md`（随 **V1.72**） |
 | **M5** | ⚠️ **`item_id` 类型分叉**：数据侧 **BIGINT** vs 协议 §5.3 **字符串**（`wp_qingfengjian` 式可读 id）⇒ 跨端联调前必须裁（改主键 or 加 `code` 列） | `data-contract.md` §7.4 ／ §10.1b |
 | **M5** | ⚠️ **`realm_req` 编码粒度**：上游只写「境界要求」四字 ⇒ 本契约取 **82 台阶序**；若上游本意是**大境界 `0~9`**，门槛粒度差 9 倍 | `data-contract.md` §7.4 ／ §10.3 订正单 |
-| **M5** | ⚠️ **掉落口径打架**（V1.67「成品法器／法宝不进掉落表」vs《法器与装备》`:19-21`《副本与秘境》`:73/:107` 仍写掉装备）——★ 本批不做掉落故**不阻塞**，★ 做掉落批之前必须裁 | `data-contract.md` §10.3 ／ dalu `docs/M5-IMPLEMENTATION.md` §5-D-6 |
+| **M5** | ⚠️ **掉落口径打架**（V1.67「成品法器／法宝不进掉落表」vs《法器与装备》`:19-21`《副本与秘境》`:73/:107` 仍写掉装备）——★ 本批不做掉落故**不阻塞**，★ 做掉落批之前必须裁 | `data-contract.md` §10.3 ／ dalu `docs/project/M5-IMPLEMENTATION.md` §5-D-6 |
 | ~~M5~~ | ~~装备槽位 **5** vs **12**~~ —— ★ **口径澄清**（2026-10-18 `X-0052`）：契约 `unequip_item` 那行**已把 5 槽写进字段**（法器／法袍／发冠／戒指／玉佩）⇒ ★ 待裁的**不是**"5 还是 12 没定"，★ 是"要不要做装备"与"要不要收 12 部位" | 同上（★ 本行只订正表述，★ 不撤项） |
 | **M7** | 队伍人数 **2~4** vs **5·10·50** | `contracts/data-contract.md` §9 |
 | **M7/M16 或 M4 之后** | ★ **洞府归口** —— 上游功能清单**有该项**（J「洞府六设施」/ L「洞府选址与据点」），而 `ROADMAP` M4 明列 Out ⇒ **未排期**；**`ADR-0028` 只裁了「修 炼」，没裁洞府** | `ROADMAP.md` §7 第 6 项 |
@@ -2552,7 +2552,7 @@ ADR-0036 把「属性 vs 池子」拆开后，上限仍挂在**总强度**上。
 
 - 契约：`data-contract.md` **v0.11 → v0.12**（§0.1 / §3.1 / §4 / §4.1 / 新增 §4.2 / §4.3 / §10 清单）；
 - 版本配套表 `registry/version-pins.md` 同步 v0.12；
-- 下游 `qiuyuan-dalu`：`qydl_realm_config.csv` 四段 `exp_max` 改裁定值；Luban 重生成；`docs/CREATION-DATA.md` 与提案 `X0066` 的倍率表述同步（`records/T-0140`）；
+- 下游 `qiuyuan-dalu`：`qydl_realm_config.csv` 四段 `exp_max` 改裁定值；Luban 重生成；`docs/game-design/CREATION-DATA.md` 与提案 `X0066` 的倍率表述同步（`records/T-0140`）；
 - 世界观库《修为体系》表的上界写法与裁定值不同（上游写「999 万 / 9 千万 / 9 亿 / 90 亿」）⇒ **走 `U-*` 订正**，★ 不代写上游；
 - 天劫与神识的「上游未给」项**继续占位**，不在本条内编数。
 
@@ -2856,7 +2856,7 @@ UE **5.9.0** 已装（`F:/zxc/Epic Games/UE_5.9` · `Build.version` = 5.9.0 / ch
 
 - **状态**：`accepted`（2026-11-13）
 - **来源**：**大人裁决** —— 「按方案 A 执行」＋「`dandu` 做为一整个单词不要中间大写了，报文语境字段一起改」。
-- **下游实现与完整键位表**：`qiuyuan-dalu/docs/ATTRIBUTE-NAMING.md`（61 项 · `T-0199`）。
+- **下游实现与完整键位表**：`qiuyuan-dalu/docs/project/ATTRIBUTE-NAMING.md`（61 项 · `T-0199`）。
 
 ### 裁决
 
@@ -2884,7 +2884,7 @@ UE **5.9.0** 已装（`F:/zxc/Epic Games/UE_5.9` · `Build.version` = 5.9.0 / ch
 
 - **状态**：`accepted`（2026-11-17）
 - **来源**：**大人 2026-11-16 术语表＋六裁定**（「神识强度和余量进属性与池；攻击统一物／法／神念三路；气血／灵力／神识三条；加神魂防御、神魂伤害」＋「不要拼音混搭词」「旧键全部改名」「神念伤害与 SP 不挂钩」「神念攻击独立列」「神识凝练装备可加」「神魂只落字段」）＋ 2026-11-17「psychic 为什么不缩写」。
-- **下游实现**：`qiuyuan-dalu/docs/SHENSHI-ATTRIBUTES.md`（2026-11-17 落实 · 配置/DB/服务端/客户端四层全改）。
+- **下游实现**：`qiuyuan-dalu/docs/game-design/SHENSHI-ATTRIBUTES.md`（2026-11-17 落实 · 配置/DB/服务端/客户端四层全改）。
 
 ### 裁决
 
@@ -2915,7 +2915,7 @@ UE **5.9.0** 已装（`F:/zxc/Epic Games/UE_5.9` · `Build.version` = 5.9.0 / ch
 
 - 影响两份契约：`data-contract.md`（→ **v0.17**：§3.1 列改名＋`divine_soul`、§4.1 加 `psi_atk`、§4.2 列名、§3.3 两键、§7.2 词条键）、`protocol-contract.md`（→ **v0.15**：§3.3.1 改名＋新增四键、§5.1、§3.4、§6.1、§6.3）。
 - 既有存档：DB 列改名用 `CHANGE COLUMN`（数据原样保留）；协议键**不留旧键兼容期**（M1 单端同批发布，客户端同批改齐）。
-- 物理落点仍归下游（`ADR-0001`）：列名/键名实现细节见 `qiuyuan-dalu/docs/SHENSHI-ATTRIBUTES.md` §7/§8。
+- 物理落点仍归下游（`ADR-0001`）：列名/键名实现细节见 `qiuyuan-dalu/docs/game-design/SHENSHI-ATTRIBUTES.md` §7/§8。
 
 ## ADR-0050 —— 战斗扩展属性批：吸血 / 治疗 / 三条恢复速度
 
@@ -2999,8 +2999,8 @@ UE **5.9.0** 已装（`F:/zxc/Epic Games/UE_5.9` · `Build.version` = 5.9.0 / ch
 
 - **状态**：`accepted`（2026-12-13）
 - **来源**：大人 2026-12-13 裁定（方案 `TECHNIQUE-SPELL-SYSTEM.md` §0 已落 7 条）
-- **下游**：`qiuyuan-dalu` `records/T-0262.md` · `docs/TECHNIQUE-SPELL-SYSTEM.md`
-- **取代**：`docs/features/TECHNIQUES.md` 旧「词条叠属性 / 相克不可同修」口径；物品/功法/法术统一 7×9=63 的旧档位口径中对**功法与法术**的部分
+- **下游**：`qiuyuan-dalu` `records/T-0262.md` · `docs/game-design/TECHNIQUE-SPELL-SYSTEM.md`
+- **取代**：`docs/game-design/features/TECHNIQUES.md` 旧「词条叠属性 / 相克不可同修」口径；物品/功法/法术统一 7×9=63 的旧档位口径中对**功法与法术**的部分
 
 ### 裁决
 

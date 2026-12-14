@@ -293,21 +293,30 @@ function scanLine(line, known, retired) {
  * 待扫描的文档。
  * ★ **不扫 `reviews/`** —— 那是历史留痕，按「只追加不改写」纪律**本就该保留旧名**；
  *   拿「今天还存在吗」去要求历史记录，是把判据用错了地方。
- * ★ 不扫 dalu 的 `docs/DATA-LAYOUT.md` 里 `defines/` 结构图那种示意名 —— 由 PLACEHOLDER 处理。
+ * ★ 不扫 dalu 的 `docs/project/DATA-LAYOUT.md` 里 `defines/` 结构图那种示意名 —— 由 PLACEHOLDER 处理。
  */
 function docFiles() {
   const out = [];
-  const addDir = (d, re) => {
+  // ★ 2026-12-15：dalu 的文档已分住 docs/project/ 与 docs/game-design/（含 features/），
+  //   这里必须**递归**，否则 dalu 侧一份都扫不到 —— 判据会静默变成"空集通过"。
+  //   ★ 但 `proposals/` `snapshots/` `refs/` `archive/` 是**历史留痕 / 外部原文**（同 reviews/ 的理由），
+  //     递归进去会把「当时引用过、后来退役」的名字判成错 —— 那不是本判据要管的事。
+  const SKIP_DIRS = new Set(['proposals', 'snapshots', 'refs', 'howto', 'archive']);
+  const addDir = (d, re, top) => {
     if (!fs.existsSync(d)) return;
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      if (e.isFile() && re.test(e.name)) out.push(path.join(d, e.name));
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) {
+        if (top && SKIP_DIRS.has(e.name)) continue;
+        addDir(f, re, false);
+      } else if (e.isFile() && re.test(e.name)) out.push(f);
     }
   };
   for (const base of [ROOT, DALU]) {
     const r = path.join(base, 'README.md');
     if (fs.existsSync(r)) out.push(r);
   }
-  for (const base of [ROOT, DALU]) addDir(path.join(base, 'docs'), /\.md$/);
+  for (const base of [ROOT, DALU]) addDir(path.join(base, 'docs'), /\.md$/, true);
   addDir(path.join(ROOT, 'registry'), /\.md$/);
   addDir(path.join(ROOT, 'contracts'), /\.md$/);
   return [...new Set(out)];

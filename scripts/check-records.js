@@ -121,7 +121,7 @@ const WAIVED = {
     '2d9cba1': '已由 `T-0215` 补记（该卡 §提交清单 —— 两个词条池 weight 统一 100，同批大人裁）· ' + W_AUTH_20261117,
     'ea8ff1f': '已由 `T-0215` 补记（该卡 §2 表第 14 行 GM 详情展开 —— 实例详情显示法宝属性）· ' + W_AUTH_20261117,
     '8a61d6f': '已由 `T-0215` 补记（该卡 §2 表第 11/14 行 —— 背包装备穿戴/丢弃/属性信息）· ' + W_AUTH_20261117,
-    'e92627e': '已由 `T-0215` 补记（该卡 §2 表第 6 行 —— 词条池三向＋逐键权重；玩家号见 `docs/UID-SCHEME.md`）· ' + W_AUTH_20261117,
+    'e92627e': '已由 `T-0215` 补记（该卡 §2 表第 6 行 —— 词条池三向＋逐键权重；玩家号见 `docs/project/UID-SCHEME.md`）· ' + W_AUTH_20261117,
     b8f7deb: '已由 `T-0216` §六 同日修订 补记（psiDef 改名 ＋ 删神魂伤害；该笔当时只带代码/文档未带卡）· ' + W_AUTH_20261117,
     '879bf97': '已由 `T-0221` 补记（UE 头瘦身 · 另一会话产出、当时未带卡；该卡明写为补记）· ' + W_AUTH_20261117,
     e1ff46e: '已由 `T-0018` 补记（该记录头部明写这三笔提交为补记）· ' + W_AUTH,
@@ -946,7 +946,7 @@ function receiptHighlights(text) {
 // ─────────────────────────────────────────────────────────────
 // C9 · 下游卡「坑登记」节（断点 B 的执法 · 来源 X-0042）
 //
-// 治的是 `T-0092` 登记的**断点 B**：「新坑该进 `docs/PITFALLS.md`」只靠
+// 治的是 `T-0092` 登记的**断点 B**：「新坑该进 `docs/project/PITFALLS.md`」只靠
 // `AGENTS.md` §6 自检清单里一句**自觉**，无门禁 ⇒ 记不记全凭想起来。
 // ★ 与 C6 同哲学：**非空即过、「无」也算合格**（显式表态 > 写点好话）。
 // ★ **不回填历史**（X-0018 §六）：机制自 **T-0093** 起适用，此前的卡整段豁免并留痕 ——
@@ -970,7 +970,7 @@ const PITFALL_EPOCH_CARD = 'T-0093';
     if (!pitfallReceiptPresence(t)) bad.push(id);
   }
   for (const id of bad) {
-    err('C9', `dalu 卡**缺「坑登记」节（或该节为空）**（须写清本轮有没有新坑/新判据进 \`docs/PITFALLS.md\` · 无则显式写「无」）：${id}`);
+    err('C9', `dalu 卡**缺「坑登记」节（或该节为空）**（须写清本轮有没有新坑/新判据进 \`docs/project/PITFALLS.md\` · 无则显式写「无」）：${id}`);
   }
   if (bad.length === 0) {
     ok('C9', `坑登记齐备（${PITFALL_EPOCH_CARD} 起 ${files.length - legacy} 篇全含非空「坑登记」节；此前 ${legacy} 篇按「不回填历史」整段豁免）`);
@@ -1141,7 +1141,7 @@ if (process.argv.includes('--self-test')) {
     // ★ 空理由的设计（三个命名空间共用）：**归入豁免组，但理由被替换成「⚠ 无理由 · 违规」**，
     //   让它在输出里**可见且刺眼**，而不是静默消失 —— 断言必须按真实契约写，不许按我的假设写。
     ['C4', '豁免理由为空 → 仍进豁免组，但理由标 ⚠ 违规', /⚠ 无理由/.test(splitAdultWaived({ fresh: ['X-0024'], backlog: [] }, { 'X-0024': '' }).waived[0][1]), true],
-    ['C4', '未涉契约 → 不判', touchesContracts('# t\n\n## 改动清单\n- 修改 `docs/GLOSSARY.md`\n') === false, true],
+    ['C4', '未涉契约 → 不判', touchesContracts('# t\n\n## 改动清单\n- 修改 `docs/project/GLOSSARY.md`\n') === false, true],
     ['C4', '★ 头部「无变更（本次未动 contracts/）」→ 不得误判', touchesContracts('# t\n- 契约引用：**无变更**（本次未动 `contracts/`）\n\n## 改动清单\n- 新增 `docs/X.md`\n') === false, true],
     ['C4', '★ 改动清单里「扫描 `contracts/` `docs/`」→ 不得误判（枚举范围，非改动）', touchesContracts('# t\n\n## 改动清单\n- 脚本扫描 `contracts/` `docs/` `registry/` 的全部 .md\n') === false, true],
     ['C4', '★ 遗留问题「`contracts/x.md` 待补 → 转 M1」→ 不得误判', touchesContracts('# t\n\n## 改动清单\n- 新增 `docs/Y.md`\n\n## 遗留问题\n- `contracts/asset-ref-contract.md` 待补一条 → 转 M1\n') === false, true],
@@ -1162,7 +1162,7 @@ if (process.argv.includes('--self-test')) {
     ['C5', '只改 records/ → 不要求', commitNeedsRecord(['records/T-0001.md'], IMPL_RE[DALU], RECORD_RE[DALU]) === false, true],
     ['C5', 'guild 改 contracts/ 无 X-* → 缺口', commitNeedsRecord(['contracts/data-contract.md'], IMPL_RE[ROOT], RECORD_RE[ROOT]) === true, true],
     ['C5', 'guild 改 contracts/ 带 X-* → 不算缺口', commitNeedsRecord(['contracts/data-contract.md', 'reviews/X-0015.md'], IMPL_RE[ROOT], RECORD_RE[ROOT]) === false, true],
-    ['C5', 'guild 只改 docs/ → 不要求记录（文档动作另有门禁）', commitNeedsRecord(['docs/GLOSSARY.md'], IMPL_RE[ROOT], RECORD_RE[ROOT]) === false, true],
+    ['C5', 'guild 只改 docs/ → 不要求记录（文档动作另有门禁）', commitNeedsRecord(['docs/project/GLOSSARY.md'], IMPL_RE[ROOT], RECORD_RE[ROOT]) === false, true],
     // C6 契约回执（机制⑦ · 来源 X-0016）
     ['C6', '有非空「契约回执」节 → 通过', contractReceiptPresence('# t\n\n## 契约回执（下游 → 上游）\n- 本次消费：`data-contract.md` §3.1 / §3.2\n- 读不通：无') === true, true],
     ['C6', '该节为空 → 不通过', contractReceiptPresence('# t\n\n## 契约回执\n\n## 改动清单\n- x') === false, true],

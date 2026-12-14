@@ -202,7 +202,7 @@ DefaultGraphicsPerformance=Scalable     ; 或 Maximum
 > **[2] 写 `ProjectID`**、**[3] 建 `Content/` 空目录**、**[4] `.uproject` 反序列化后重存**（清
 > `EngineAssociation`）、**[5] 跑 `GenerateProjectFiles`**（`.sln`）、**[6] 用两遍占位符法替换**。
 > 套模板脚本**只复刻复制规则**（已补 `Content/`）→ 产物**可编译、可开图**，但 **ini 内容与向导产物不同**。
-> 要「与向导一致」走 **路线 A**；操作细节与逐项对照见 `qiuyuan-dalu/docs/UE-PROJECT-SETUP.md`（附录）。
+> 要「与向导一致」走 **路线 A**；操作细节与逐项对照见 `qiuyuan-dalu/docs/project/UE-PROJECT-SETUP.md`（附录）。
 
 
 > **两条硬约束**：路径**不得含中文或空格**；工程名须以字母开头、≤20 字符。
@@ -323,7 +323,7 @@ ue-client/Source/
 - 属性面板的**数据模型**（只读契约 §6 的派生结果，**不在客户端算属性** —— 服务端权威，上游 §2.4 铁律）
 
 > ★ **v2.0 更正（2026-09-30）**：原第 2 条写「**HTTP 客户端**封装（… 走 **REST**，用引擎自带 `FHttpModule`）」—— **与契约矛盾**。契约 **§1** 定客户端 ↔ 服务端 = **WebSocket + JSON**（`/ws`）；**REST 是 §4「GM 后台 ↔ 服务端」那条线**。同源残留（`ROADMAP.md` §2 M1 第 1 项）已于 2026-09-28 更正（**ADR-0018**），**本处当时漏改**。
-> ⇒ `QiuyuanDalu.Build.cs` 依赖须补 **`WebSockets`** · `UMG` · `Slate` · `SlateCore` · `Json` · `JsonUtilities` —— **不加 `WebSockets` 客户端连不上，不加 `UMG`/`Slate` 三屏做不出来**；施工清单见 `qiuyuan-dalu` 的 `docs/M1-IMPLEMENTATION.md` §5.1。
+> ⇒ `QiuyuanDalu.Build.cs` 依赖须补 **`WebSockets`** · `UMG` · `Slate` · `SlateCore` · `Json` · `JsonUtilities` —— **不加 `WebSockets` 客户端连不上，不加 `UMG`/`Slate` 三屏做不出来**；施工清单见 `qiuyuan-dalu` 的 `docs/project/M1-IMPLEMENTATION.md` §5.1。
 
 ---
 

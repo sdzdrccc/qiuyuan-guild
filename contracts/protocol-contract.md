@@ -378,7 +378,7 @@
 > ★ 历史上合并过一次又拆开 ⇒ 客户端**不得**拿 `mp` 当 `exp` 显示。
 >
 > ★ **`origin` 是 v0.4 新增（`ADR-0023` ⑧）** —— 出身。取值 `Origin.NorthZhen.Huaiyin`（M1 唯一）；
-> **真源 = 下游全局配置的 `origin_tag` 键**（**物理落点见 `qiuyuan-dalu/docs/DATA-LAYOUT.md`** · `ADR-0027` ① —— 契约不含物理映射），**由配置派生、不落库**。
+> **真源 = 下游全局配置的 `origin_tag` 键**（**物理落点见 `qiuyuan-dalu/docs/project/DATA-LAYOUT.md`** · `ADR-0027` ① —— 契约不含物理映射），**由配置派生、不落库**。
 >
 > ★★ **它为什么不进 `data-contract.md` §3.1 `Role`** —— 因为**这两份契约回答的不是同一个问题**：
 >
@@ -401,7 +401,7 @@
 | `bodyTier` | `0~3` | `data-contract.md` §3.1 |
 | `roots[].purity` | **`1~100`**（均匀随机，**与品级无关** —— 裁定 G） | `data-contract.md` §3.2 |
 | `roots[].sortOrder` | **`0` = 主灵根 = 纯度最高者** | `data-contract.md` §3.2 |
-| `origin` | ★ **出身标签** | **v0.4 新增（`ADR-0023` ⑧）**。M1 唯一取值 `Origin.NorthZhen.Huaiyin`；**真源 = 下游全局配置的 `origin_tag` 键**（物理落点见 `qiuyuan-dalu/docs/DATA-LAYOUT.md` · `ADR-0027` ①），**由配置派生、不落库**（故**不在** `data-contract.md` §3.1 `Role` 里 —— 见下方说明） |
+| `origin` | ★ **出身标签** | **v0.4 新增（`ADR-0023` ⑧）**。M1 唯一取值 `Origin.NorthZhen.Huaiyin`；**真源 = 下游全局配置的 `origin_tag` 键**（物理落点见 `qiuyuan-dalu/docs/project/DATA-LAYOUT.md` · `ADR-0027` ①），**由配置派生、不落库**（故**不在** `data-contract.md` §3.1 `Role` 里 —— 见下方说明） |
 | `exp` / `expMax` | 修为值 / **当前境界**突破所需修为（`expMax` **派生自境界配置，不落库**） | `data-contract.md` §3.1（`exp` 列）· §境界配置 `exp_max` · ★ **v0.6 补登记（`ADR-0029` ②）** |
 | `spiritFocus` | **神识凝练 = 境界段 ＋ 修炼段 —— ★ 单值门槛属性，不是「当前/上限」对** | `data-contract.md` §3.1 · ★ 是**属性**不是**资源池**，界面**不得**画成 `420/520` 那种进度条；★ **2026-11-17 `ADR-0049` 改名**（神识族统一英文词根＋通用缩写）· 明细走 §3.3.1 的 `spiritFocusFromRealm` / `spiritFocusCultivation`（角色对象只给总和） |
 | `sp` / `spMax` | **神识 SP 当前 / 上限（施法消耗池）** | `data-contract.md` §3.1（`sp`）＋ §3.3（`sp_factor`）· 上限派生、不落库；主界面第三条资源条画的是这一对。★ **`ADR-0049`**：上限的输入是**境界段**（不是总凝练） |
@@ -538,7 +538,7 @@ ID 格式 **`gong_<root>`**（`gong_jin` / `gong_mu` / `gong_shui` / `gong_huo` 
 | **v0.18** | **2026-11-17** | ★ **属性面板名统一全称**（`ADR-0050` 同日追加 · 卡 `X-0087` §六）：§3.3.1 面板名 `物攻`→**`物理攻击`**、`法攻`→**`法术攻击`**、`物防`→**`物理防御`**、`法防`→**`法术防御`**、`攻速`→**`攻击速度`**。★ **键名 / 语义 / 单位一律未动**，只改面板显示名。 |
 | **v0.17** | **2026-11-17** | ★ **战斗扩展属性批**（`ADR-0050` · 卡 `X-0087`）：§3.3.1 **新增六键** `lifesteal` / `healPower`（%）· `healAmount`（点）· `hpRegen` / `mpRegen` / `spRegen`（点/秒；`spRegen` 派生）—— 前五键 M1 无来源恒 `null`；通用占位 `regen` 由三条明细恢复速度取代。★ 消息方向未动 · 未改既有键语义。 |
 | **v0.16** | **2026-11-17** | ★ **神识属性改造批·同日修订**（大人「删神魂防御，改成神念防御，删神魂伤害」· `ADR-0049` 追加修订节 · 卡 `X-0085`）：① §3.3.1 **`divineSoulDef` → `psiDef`**（神念防御，第三路攻防成对）；② **`divineSoulDmg` 整键删除**——神念路无独立伤害加成，伤害只由 `psiAtk` 结算；③ `divineSoul`（神魂底子）明写**不参与攻防**；④ §6.3 三路口径同步。★ 消息方向未动 · 只改键集合与口径。 |
-| **v0.15** | **2026-11-17** | ★ **神识属性改造批**（`DECISIONS.md` **ADR-0049** · 下游 `docs/SHENSHI-ATTRIBUTES.md` 落实）：① §3.3.1 神识族改名 `spiritFocus` / `spiritFocusFromRealm` / `spiritFocusCultivation` / `sp` / `spMax`（神识族统一**英文词根＋通用缩写**，psi = psychic 通用缩写）；② **新增四键** `psiAtk` / `divineSoulDef` / `divineSoulDmg` / `divineSoul`（三路攻击 ＋ 神魂族；神魂底子本期只落字段）；③ §5.1 角色对象同步改名；④ §3.4 `spell_effect` 键改名 `sp` / `spMax`；⑤ §6.1 `detect` 资源键 → `sp`、标**神念路**；⑥ §6.3 登记**三路攻击**口径与法术表 `attack_kind` 三值列；⑦ 补登记 `elemPen` → `magPen`（2026-11-16 大人裁「元素穿透」改名「法术穿透」）。★ 消息方向未动 · 未改既有字段语义（除改名）。 |
+| **v0.15** | **2026-11-17** | ★ **神识属性改造批**（`DECISIONS.md` **ADR-0049** · 下游 `docs/game-design/SHENSHI-ATTRIBUTES.md` 落实）：① §3.3.1 神识族改名 `spiritFocus` / `spiritFocusFromRealm` / `spiritFocusCultivation` / `sp` / `spMax`（神识族统一**英文词根＋通用缩写**，psi = psychic 通用缩写）；② **新增四键** `psiAtk` / `divineSoulDef` / `divineSoulDmg` / `divineSoul`（三路攻击 ＋ 神魂族；神魂底子本期只落字段）；③ §5.1 角色对象同步改名；④ §3.4 `spell_effect` 键改名 `sp` / `spMax`；⑤ §6.1 `detect` 资源键 → `sp`、标**神念路**；⑥ §6.3 登记**三路攻击**口径与法术表 `attack_kind` 三值列；⑦ 补登记 `elemPen` → `magPen`（2026-11-16 大人裁「元素穿透」改名「法术穿透」）。★ 消息方向未动 · 未改既有字段语义（除改名）。 |
 | **v0.13** | **2026-10-27** | ★ **神识境界段来源订正**（`DECISIONS.md` **ADR-0045** · 数据契约 **v0.14** 同批 · 下游卡 `T-0148`／`T-0149`）：① §3.3.1 `shenshiFromRealm` 的来源由「数据契约 §4.1 两列（起点＋增量）现算」改为「**§4.2 `RealmConfig.shenshi_step` 一列 · 从炼气一层按台阶累加**」（★ 层次表不再有神识列）；② `shenshiPoolMax` 的系数注明**现值 1** ⇒ **上限 = 境界段本身**（大人裁「余量上限 = 境界段」）；③ 余量结算列名订正 `shenshi_pool_updated_at` → **`shenshi_pool_updated_ms`**（随下游命名规范：epoch 毫秒 ⇒ `_ms`）。★ **未新增/删除字段 · 未改消息方向 · 未改单位**：`shenshiIntensity` / `shenshiFromRealm` / `shenshiCultivation` / `shenshiPool` / `shenshiPoolMax` 五个键原样，只是数出来的**量级**变了（建角 10 → 100、炼气三层 14 → 300、渡劫圆满 511000）。 |
 | **v0.12** | **2026-10-27** | ★ **技术面补全**（`ADR-0043` · 卡 `X-0073`）：① §4 新增 **§4.1 统一信封与错误码表**（10 个业务码，含 `4004` vs `4503` 的区分）；② §1 新增**连接限流**（单连接 20 条/秒 · 突发 40 · 超限静默丢弃）；③ §8 勾销 REST 错误码待办，登记 **公告/版本 · HUD 布局 · 储物佩戴 · 货币余额** 四项 `deferred`。★ 未改任何既有消息方向与字段语义。 |
 | **v0.11** | **2026-10-27** | ★ **sceneId 命名规范 ＋ `delete_character` 登记 deferred**（`ADR-0041` / `ADR-0042` · 卡 `X-0072`）：① §1 新增 `sceneId` 规则 —— **小写 snake_case** `^[a-z][a-z0-9_]*$`、缺省 **`beizhen_huaiyin`**（原 `main_1` 是旧默认）、上线不改名、资产侧同字符串；② §2.1 新增 **`delete_character {confirm:true}`**、§3.1 新增 `delete_ok` / `delete_fail`，★ **批准做但本期 `deferred`**（身份取会话、客户端按钮暂禁用）；③ §8 勾销 sceneId 待办、新增 delete_character 实现待办。★ 未改既有字段语义 · 未新增其它消息方向。 |
