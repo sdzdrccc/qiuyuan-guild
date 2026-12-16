@@ -180,7 +180,7 @@
 | `mp` | DOUBLE | 灵力（施法资源） | 上限 = 境界配置 `mp_max`。**与 `exp` 分离** |
 | `spiritual_root_quality` | INT | 资质品级 | `0~6` |
 | `body_tier` | INT | 体质层级 | `0~3` = 后天凡体 / 先天灵体 / 顶级圣体 / 禁忌神体 |
-| `body_name` | VARCHAR | 体质名称 | **空串 = 后天凡体**（`body_tier = 0`）；非空时如「风雷冰灵体」。★ **取值受灵根准入约束**（**ADR-0021**）—— 只可能是「**持有对应灵根**」的那些；**本仓不列体质名单**，名单归下游体质定义配置（**物理落点见 `qiuyuan-dalu/docs/project/DATA-LAYOUT.md`** · `ADR-0027` ①）。★ **空池回落 = 落凡体**（**ADR-0022**）：若滚出的档位在该角色灵根下**无可用体质**，则**回落为 `tier 0`（`body_tier = 0` · `body_name` = 空串）**。实测**只有 `tier 1` 会空** |
+| `body_name` | VARCHAR | 体质名称 | **空串 = 后天凡体**（`body_tier = 0`）；非空时如「风雷冰灵体」。★ **取值受灵根准入约束**（**ADR-0021**）—— 只可能是「**持有对应灵根**」的那些；**本仓不列体质名单**，名单归下游体质定义配置（**物理落点见 `qiuyuan-dalu/docs/project/conventions/DATA-LAYOUT.md`** · `ADR-0027` ①）。★ **空池回落 = 落凡体**（**ADR-0022**）：若滚出的档位在该角色灵根下**无可用体质**，则**回落为 `tier 0`（`body_tier = 0` · `body_name` = 空串）**。实测**只有 `tier 1` 会空** |
 | `xinmo` | DOUBLE | 心魔值 | `0~100` |
 | `kuangzao` | DOUBLE | 狂躁值 | `0~100` |
 | `dan_du` | DOUBLE | 丹毒值（炼艺反噬堆积） | `0~100` |

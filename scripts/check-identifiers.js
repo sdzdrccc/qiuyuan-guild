@@ -293,7 +293,7 @@ function scanLine(line, known, retired) {
  * 待扫描的文档。
  * ★ **不扫 `reviews/`** —— 那是历史留痕，按「只追加不改写」纪律**本就该保留旧名**；
  *   拿「今天还存在吗」去要求历史记录，是把判据用错了地方。
- * ★ 不扫 dalu 的 `docs/project/DATA-LAYOUT.md` 里 `defines/` 结构图那种示意名 —— 由 PLACEHOLDER 处理。
+ * ★ 不扫 dalu 的 `docs/project/conventions/DATA-LAYOUT.md` 里 `defines/` 结构图那种示意名 —— 由 PLACEHOLDER 处理。
  */
 function docFiles() {
   const out = [];

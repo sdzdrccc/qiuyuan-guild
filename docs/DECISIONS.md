@@ -1904,7 +1904,7 @@ for (const f of fresh) {
 
 ### 裁决
 
-**① 收紧（大人裁定）**：契约**只写逻辑名**，物理落点一律**指针**到 `qiuyuan-dalu/docs/project/DATA-LAYOUT.md`：
+**① 收紧（大人裁定）**：契约**只写逻辑名**，物理落点一律**指针**到 `qiuyuan-dalu/docs/project/conventions/DATA-LAYOUT.md`：
 
 | 原（契约内） | 新（契约内） |
 |---|---|

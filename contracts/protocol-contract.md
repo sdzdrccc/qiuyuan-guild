@@ -378,7 +378,7 @@
 > ★ 历史上合并过一次又拆开 ⇒ 客户端**不得**拿 `mp` 当 `exp` 显示。
 >
 > ★ **`origin` 是 v0.4 新增（`ADR-0023` ⑧）** —— 出身。取值 `Origin.NorthZhen.Huaiyin`（M1 唯一）；
-> **真源 = 下游全局配置的 `origin_tag` 键**（**物理落点见 `qiuyuan-dalu/docs/project/DATA-LAYOUT.md`** · `ADR-0027` ① —— 契约不含物理映射），**由配置派生、不落库**。
+> **真源 = 下游全局配置的 `origin_tag` 键**（**物理落点见 `qiuyuan-dalu/docs/project/conventions/DATA-LAYOUT.md`** · `ADR-0027` ① —— 契约不含物理映射），**由配置派生、不落库**。
 >
 > ★★ **它为什么不进 `data-contract.md` §3.1 `Role`** —— 因为**这两份契约回答的不是同一个问题**：
 >
@@ -401,7 +401,7 @@
 | `bodyTier` | `0~3` | `data-contract.md` §3.1 |
 | `roots[].purity` | **`1~100`**（均匀随机，**与品级无关** —— 裁定 G） | `data-contract.md` §3.2 |
 | `roots[].sortOrder` | **`0` = 主灵根 = 纯度最高者** | `data-contract.md` §3.2 |
-| `origin` | ★ **出身标签** | **v0.4 新增（`ADR-0023` ⑧）**。M1 唯一取值 `Origin.NorthZhen.Huaiyin`；**真源 = 下游全局配置的 `origin_tag` 键**（物理落点见 `qiuyuan-dalu/docs/project/DATA-LAYOUT.md` · `ADR-0027` ①），**由配置派生、不落库**（故**不在** `data-contract.md` §3.1 `Role` 里 —— 见下方说明） |
+| `origin` | ★ **出身标签** | **v0.4 新增（`ADR-0023` ⑧）**。M1 唯一取值 `Origin.NorthZhen.Huaiyin`；**真源 = 下游全局配置的 `origin_tag` 键**（物理落点见 `qiuyuan-dalu/docs/project/conventions/DATA-LAYOUT.md` · `ADR-0027` ①），**由配置派生、不落库**（故**不在** `data-contract.md` §3.1 `Role` 里 —— 见下方说明） |
 | `exp` / `expMax` | 修为值 / **当前境界**突破所需修为（`expMax` **派生自境界配置，不落库**） | `data-contract.md` §3.1（`exp` 列）· §境界配置 `exp_max` · ★ **v0.6 补登记（`ADR-0029` ②）** |
 | `spiritFocus` | **神识凝练 = 境界段 ＋ 修炼段 —— ★ 单值门槛属性，不是「当前/上限」对** | `data-contract.md` §3.1 · ★ 是**属性**不是**资源池**，界面**不得**画成 `420/520` 那种进度条；★ **2026-11-17 `ADR-0049` 改名**（神识族统一英文词根＋通用缩写）· 明细走 §3.3.1 的 `spiritFocusFromRealm` / `spiritFocusCultivation`（角色对象只给总和） |
 | `sp` / `spMax` | **神识 SP 当前 / 上限（施法消耗池）** | `data-contract.md` §3.1（`sp`）＋ §3.3（`sp_factor`）· 上限派生、不落库；主界面第三条资源条画的是这一对。★ **`ADR-0049`**：上限的输入是**境界段**（不是总凝练） |

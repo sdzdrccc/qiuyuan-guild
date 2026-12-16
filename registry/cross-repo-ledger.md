@@ -221,6 +221,8 @@
 
 | **X-0097** | ★ **端口收敛 9900 段 ＋ dalu `docs/` 分类后的跨仓同步**（2026-12-15）：dalu 端口统一到 9900 段（服务端 9900 / admin dev 9901 / admin preview 9902 / UE 官方 MCP 9903），真源落在其仓库根 `ports.conf`；gbe-assets `catalog/ports.json` 同批登记三条新端口并把 `qiuyuan-game-ws` 改为 9900。dalu `docs/` 按 project / game-design 分类、仓根 `archive/` 迁入 `docs/archive/`。guild 侧：`check-identifiers.js` 改递归扫描并排除 `proposals/` `snapshots/` `refs/` `howto/` `archive/`（否则判据空集通过）；`check-records.js` / `gen-agent-log.js` 判据文案与样例路径同步；`contracts/` 两文件**仅同步下游文档路径引用，字段与语义一字未改**；`AGENTS.md` / `docs/**` / 台账旧路径全部改净。 | 大人 | `qiuyuan-guild`（脚本 ＋ 文档路径 ＋ 台账 ＋ 本记录）／`qiuyuan-dalu`（T-0273 实现）／`gbe-assets`（端口台账） | 跨仓路径同步 ＋ 门禁口径修正（契约仅路径引用） | `已完成`（待大人复核） | [reviews/X-0097.md](../reviews/X-0097.md) |
 
+| **X-0098** | ★ **dalu 规范类迁入 `docs/project/conventions/` ＋ 文档体例统一的跨仓同步**（2026-12-16）：dalu 把 10 份规范类（`GO/ADMIN/UE-CONVENTIONS` · `DB-MIGRATIONS` · `CHANGE-WORKFLOW` · `DOC-CONVENTIONS` · `DOC-TEMPLATE` · `GM-UI-STYLE` · `UID-SCHEME` · `DATA-LAYOUT`）从 `docs/project/` 根收进 `docs/project/conventions/`，并统一文档体例（H1「文件名.md —— 中文标题」· 0 起目录 · 开头三栏）。guild 侧只做路径同步：`contracts/data-contract.md`（`body_name` 指针）· `contracts/protocol-contract.md`（`origin` 两处指针）· `docs/DECISIONS.md`（`ADR-0027` ① 指针）· `scripts/check-identifiers.js` 与 `scripts/check-records.js` 的注释与豁免理由。**字段、语义、版本史一字未改**；规范正文**不在本仓复制**（归 dalu 单一真源）。 | 大人 | `qiuyuan-guild`（契约路径 ＋ 脚本注释 ＋ 台账 ＋ 本记录）／`qiuyuan-dalu`（T-0275 / T-0276 实现） | 跨仓路径同步（契约仅路径引用） | `已完成`（待大人复核） | [reviews/X-0098.md](../reviews/X-0098.md) |
+
 ---
 
 ## 附：本表的维护纪律
