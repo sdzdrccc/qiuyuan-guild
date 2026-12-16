@@ -57,7 +57,7 @@ const GBE_KITS = path.join(GBE_ASSETS, 'kits');
 // 场景清单的搜索位置（本仓 + 下游工程）
 const MANIFEST_DIRS = [
   path.join(ROOT, 'contracts', 'manifests'),
-  `${process.env.QYD_DALU_REPO || 'F:/zxc/Project/qiuyuan-dalu'}/data`,   // ★ X-0044 覆盖点
+  `${process.env.QYDL_DALU_REPO || 'F:/zxc/Project/qiuyuan-dalu'}/data`,   // ★ X-0044 覆盖点
 ];
 
 const errors = [];

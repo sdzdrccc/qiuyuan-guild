@@ -281,7 +281,7 @@ node scripts/install-hooks.js     # → core.hooksPath = scripts/hooks ⇒ 每�
 ```
 
 ★ 机制与隔壁 `gbe-studio` / `gbe-assets` **同一套**（它们的 pre-push 校版本号，本仓的跑门禁）。
-★ 逃生舱：`QYD_SKIP_CHECKS=1 git push` —— ★ **用了它要在记录里写清原因**。
+★ 逃生舱：`QYDL_SKIP_CHECKS=1 git push` —— ★ **用了它要在记录里写清原因**。
 
 ### 10.3 ★ CI 的诚实边界（**2026-10-19 订正** · 原节标题「为什么没有 CI」已过期）
 
@@ -289,7 +289,7 @@ node scripts/install-hooks.js     # → core.hooksPath = scripts/hooks ⇒ 每�
 
 - **`gbe-assets` 公开** ⇒ A 系列跨层校验**真跑**；
 - **`qiuyuan-dalu` 私有** ⇒ CI 拉不到 ⇒ `C5`/`C6` 的 dalu 侧与 `R6`/`R10`/`I1` **显式跳过**（输出带「不可读 → 跳过（NOT a pass）」）；dalu 侧由它自己的 `gates.yml` 反向拉本仓跑；
-- 本机路径一律走环境变量覆盖点（`GBE_ASSETS_REPO` / `QYD_DALU_REPO`），★ 不设则回退本机默认 —— **CI 上必须设**。
+- 本机路径一律走环境变量覆盖点（`GBE_ASSETS_REPO` / `QYDL_DALU_REPO`），★ 不设则回退本机默认 —— **CI 上必须设**。
 
 ★ 判据：**跳过 ≠ 通过** —— 汇总里含「跳过 / 不可读 / 未执行」的行会被**单列**。
 

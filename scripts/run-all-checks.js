@@ -15,7 +15,7 @@
  * ── ★ 现状（2026-10-19 订正 · `X-0054` G-6）─────────────────
  *   · **CI 已有**：`.github/workflows/ci.yml`（`X-0044`）—— 上面那两条「无 CI / 配不了」已过期；
  *   · **覆盖点已有**：`check-data` / `check-identifiers` / `check-asset-ref` / `check-records`
- *     与本脚本共 5 处读 `process.env`（`GBE_ASSETS_REPO` / `QYD_DALU_REPO`）；
+ *     与本脚本共 5 处读 `process.env`（`GBE_ASSETS_REPO` / `QYDL_DALU_REPO`）；
  *   · **汇总口径**：本文件跑 **11 条** = 9 条 `check-*` 判据 ＋ 2 条 `gen-*` 视图一致性
  *     （2026-10-27 起加 `check-review-docs.js` —— `ADR-0038`）。
  *     ★ 文档写「N 个脚本」时以本文件的 `STEPS.length` 为准（`D5` 会核）。

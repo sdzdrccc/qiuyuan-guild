@@ -15,7 +15,7 @@
  *
  * 用法：node scripts/install-hooks.js
  * 撤销：git config --unset core.hooksPath
- * 放行一次：QYD_SKIP_CHECKS=1 git push
+ * 放行一次：QYDL_SKIP_CHECKS=1 git push
  */
 
 'use strict';
@@ -41,7 +41,7 @@ function prePushPresent(root, hooksDir) {
 function selfTest() {
   const cases = [];
   const os = require('os');
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qyd-hooks-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qydl-hooks-'));
   const t = (name, got, want) => cases.push([name, got === want, got, want]);
   t('钩子在场 → true', prePushPresent(tmp, 'scripts/hooks') === false, true); // 空临时目录：先证「不在场」可判
   fs.mkdirSync(path.join(tmp, 'scripts', 'hooks'), { recursive: true });
@@ -79,7 +79,7 @@ function main() {
     console.log('  pre-push 门禁已生效（每次推送会先跑 scripts/run-all-checks.js）');
     console.log('');
     console.log('  撤销：git config --unset core.hooksPath');
-    console.log('  放行一次：QYD_SKIP_CHECKS=1 git push');
+    console.log('  放行一次：QYDL_SKIP_CHECKS=1 git push');
 }
 
 if (process.argv.includes('--self-test')) selfTest();

@@ -14,9 +14,9 @@ name: CI
 #      与 R6 / R10 / I1 会**显式跳过**（输出带「不可读 → 跳过（NOT a pass）」，
 #      run-all-checks 会把这些行**单列**在「跳过」区 —— 跳过 ≠ 通过）。
 #    ★ dalu 侧的真验证由**它自己的 CI** 跑：dalu 的 gates.yml 会把本仓拉下来跑
-#      `check-records.js`（T11），且已设 `QYD_DALU_REPO` 指到它自己的检出目录（X-0044）。
+#      `check-records.js`（T11），且已设 `QYDL_DALU_REPO` 指到它自己的检出目录（X-0044）。
 #    ★ 若将来想让本 CI 也覆盖 dalu：加一个 PAT secret 并在这里 checkout 它 + 设
-#      `QYD_DALU_REPO` —— 届时应把上面这段注释改掉（别留一份过时的说明）。
+#      `QYDL_DALU_REPO` —— 届时应把上面这段注释改掉（别留一份过时的说明）。
 # ==============================================================
 
 on:
@@ -58,7 +58,7 @@ jobs:
       - name: run-all-checks
         env:
           GBE_ASSETS_REPO: ${{ github.workspace }}/gbe-assets
-          # QYD_DALU_REPO: ★ 不设 —— dalu 私有，本 CI 拉不到；dalu 侧判据会显式跳过（见头部矩阵）。
+          # QYDL_DALU_REPO: ★ 不设 —— dalu 私有，本 CI 拉不到；dalu 侧判据会显式跳过（见头部矩阵）。
         run: node scripts/run-all-checks.js --quiet
 
   self-tests:

@@ -12,10 +12,10 @@
 #   ⇒ 判据：一个只在"有人记得手动跑"时才存在的门禁，等于没有门禁。
 #
 # 逃生舱（仅限确知不需全跑的场合，且应在记录里写清原因）：
-#   QYD_SKIP_CHECKS=1 git push
+#   QYDL_SKIP_CHECKS=1 git push
 
-if [ "${QYD_SKIP_CHECKS}" = "1" ]; then
-  echo "[pre-push] QYD_SKIP_CHECKS=1 —— 跳过本仓门禁"
+if [ "${QYDL_SKIP_CHECKS}" = "1" ]; then
+  echo "[pre-push] QYDL_SKIP_CHECKS=1 —— 跳过本仓门禁"
   exit 0
 fi
 
@@ -29,7 +29,7 @@ node scripts/run-all-checks.js || {
   echo "" >&2
   echo "[pre-push] 推送被拦下：本仓门禁有红。" >&2
   echo "           看上面的 FAILED 清单；修完再推。" >&2
-  echo "           确需放行：QYD_SKIP_CHECKS=1 git push" >&2
+  echo "           确需放行：QYDL_SKIP_CHECKS=1 git push" >&2
   echo "" >&2
   exit 1
 }
