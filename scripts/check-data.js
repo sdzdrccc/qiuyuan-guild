@@ -690,11 +690,18 @@ function computeGradeFormula(parsed, params) {
   return parsed.rows.map(r => {
     const nw = (Number(r.wuxing_min) + Number(r.wuxing_max)) / 2;
     const nv = (Number(r.variant_min) + Number(r.variant_max)) / 2;
+    const nd = parsed.fields.includes('dark_min') ? (Number(r.dark_min) + Number(r.dark_max)) / 2 : 0;
     const C = nw + nv;
-    const nEff = nw + nv * v;
-    const want = Math.round(Math.pow(anchor / C, p) * Math.pow(nEff / C, p) * 1e6);
     const got = Number(r.damage_mult_ppm);
     const gotCul = Number(r.cultivation_mult_ppm);
+    // ★ 2026-12-17：大人新增品阶「黑暗灵根」（dark_min/max > 0，不属于五行/变异 ⇒ C = 0）。
+    //   公式① 以五行/变异根数为自变量，C=0 无定义 ⇒ 这一档倍率是大人手定的（同变异天灵根），
+    //   不做公式复算、不误报；倍率单调仍由上面的 ㈢ 管。
+    if (C === 0 && nd > 0) {
+      return { q: r.quality, want: null, got, gotCul, diff: 0, diffCul: 0, skip: true };
+    }
+    const nEff = nw + nv * v;
+    const want = Math.round(Math.pow(anchor / C, p) * Math.pow(nEff / C, p) * 1e6);
     return { q: r.quality, want, got, gotCul, diff: got - want, diffCul: gotCul - want };
   });
 }
@@ -1021,13 +1028,16 @@ function itemDomainIssues(parsedByTable) {
         warn('R10', '公式参数缺失（`spirit_root_variant_value` / `spirit_root_anchor` / `spirit_root_p_damage_ppm`）→ 手算复现跳过');
       } else {
         for (const row of calc) {
+          if (row.skip) continue;
           if (row.diff !== 0 || row.diffCul !== 0) {
             issues.push(`${gradeEntry[0]} q${row.q} 表值与公式① 不符：公式 ${row.want} / 表 ${row.got}` +
               (row.diffCul !== 0 ? `（修炼列 ${row.gotCul}）` : ''));
           }
         }
-        if (calc.every(r => r.diff === 0 && r.diffCul === 0)) {
-          ok('R10', `公式① 手算复现一致（${calc.length} 行 · v=${params.v} anchor=${params.anchor} p=${params.p}）`);
+        const skipped = calc.filter((r) => r.skip).length;
+        if (calc.every(r => r.skip || (r.diff === 0 && r.diffCul === 0))) {
+          ok('R10', `公式① 手算复现一致（${calc.length - skipped} 行 · v=${params.v} anchor=${params.anchor} p=${params.p}` +
+            (skipped ? ` · 跳过特殊品级 ${skipped} 行（仅黑暗根 · 公式不适用）` : '') + '）');
         }
       }
     }
@@ -1181,6 +1191,16 @@ if (process.argv.includes('--self-test')) {
       const p = parseLubanCsv('##var,quality,wuxing_min,wuxing_max,variant_min,variant_max,damage_mult_ppm,cultivation_mult_ppm\n,3,2,2,0,0,1000000,1000000\n');
       const r = computeGradeFormula(p, { v: 2, anchor: 2, p: 0.3 });
       return r && r[0].want === 1000000 && r[0].diff === 0;
+    })(), true],
+    ['R10', '特殊品阶（仅黑暗根 · 无五行/变异根）→ 公式① 跳过复算不误报', (() => {
+      const p = parseLubanCsv('##var,quality,wuxing_min,wuxing_max,variant_min,variant_max,dark_min,dark_max,damage_mult_ppm,cultivation_mult_ppm\n,7,0,0,0,0,1,1,1515717,1515717\n');
+      const r = computeGradeFormula(p, { v: 2, anchor: 2, p: 0.3 });
+      return r && r[0].skip === true && r[0].diff === 0 && r[0].diffCul === 0;
+    })(), true],
+    ['R10', '全零根数（连黑暗根也没有）→ 公式① 不跳过（必拦下）', (() => {
+      const p = parseLubanCsv('##var,quality,wuxing_min,wuxing_max,variant_min,variant_max,dark_min,dark_max,damage_mult_ppm,cultivation_mult_ppm\n,7,0,0,0,0,0,0,1515717,1515717\n');
+      const r = computeGradeFormula(p, { v: 2, anchor: 2, p: 0.3 });
+      return r && !r[0].skip && r[0].diff !== 0;
     })(), true],
     ['R10', '公式① 值与表值不符 → 必拦下', (() => {
       const p = parseLubanCsv('##var,quality,wuxing_min,wuxing_max,variant_min,variant_max,damage_mult_ppm,cultivation_mult_ppm\n,6,0,0,1,1,1000000,1000000\n');
