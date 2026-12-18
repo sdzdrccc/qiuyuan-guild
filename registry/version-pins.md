@@ -17,7 +17,7 @@
 
 | 项 | 值 | 真源 |
 |---|---|---|
-| `protocol-contract` | **v0.21** | `contracts/protocol-contract.md` |
+| `protocol-contract` | **v0.24** | `contracts/protocol-contract.md` |
 | `data-contract` | **v0.20** | `contracts/data-contract.md` |
 | `asset-ref-contract` | **v0.2** | `contracts/asset-ref-contract.md` |
 | `gbe-studio` | **v0.9.7** | `../gbe-studio/VERSION` |

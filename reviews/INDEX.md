@@ -3,7 +3,7 @@
 > ★ **本文件是视图，不是第二真源** —— 由 `scripts/gen-review-index.js` 生成，**不得手工编辑**。
 > 要改内容请改 `reviews/` 下的正文，然后重跑生成器（`node scripts/gen-review-index.js --write`）。
 >
-> 真源：审阅记录 `reviews/X-*.md`（98 篇） · 内部源材料 `reviews/work/`（23 份报告 / 5 个 agent 文件夹） · 外部源材料 `reviews/ext/`（0 份报告 / 0 个来源文件夹）
+> 真源：审阅记录 `reviews/X-*.md`（99 篇） · 内部源材料 `reviews/work/`（28 份报告 / 8 个 agent 文件夹） · 外部源材料 `reviews/ext/`（0 份报告 / 0 个来源文件夹）
 > 一行一事的台账仍在 `registry/cross-repo-ledger.md`（那边管**跨库交付**，这里管**目录视图**）。
 
 ## 一、审阅记录（`reviews/X-*.md`）
@@ -108,15 +108,19 @@
 | [`X-0098`](X-0098.md) | X-0098 —— dalu 规范类迁入 `docs/project/conventions/` ＋ 文档体例统一的跨仓路径同步 | 已完成 |
 | [`X-0099`](X-0099.md) | X-0099 —— dalu 全仓 `QYD` / `qyd` 前缀统一为 `qydl` 的跨仓同步 | 已完成 |
 | [`X-0100`](X-0100.md) | X-0100 —— dalu 灵根品级加「黑暗灵根」（第九系黑暗根）：R10 公式① 对 C=0 品阶跳过复算 | 已完成 |
+| [`X-0101`](X-0101.md) | X-0101 —— dalu 全仓审阅处置：契约对齐（ADR-0054~0056）＋ 门禁修复 ＋ 提案号段 PEND | 已完成（待大人复核） |
 
 ## 二、内部源材料（一 agent 一文件夹 · `reviews/work/`）
 
 | 目录 | 说明 |
 |---|---|
+| [`work/awsquick/`](work/awsquick/) | PROJECT-REVIEW-AWSQuick-Smart-2026-12-17-qiuyuan-dalu.md |
 | [`work/mimo/`](work/mimo/) | PROJECT-REVIEW-MiMoDesktop-MiMo-2026-10-01-qiuyuan-dalu.md · PROJECT-REVIEW-MiMoDesktop-MiMo-2026-10-19-all-repos.md |
+| [`work/minimax/`](work/minimax/) | PROJECT-REVIEW-MiniMax-M3.1-Flash-2026-12-18-qiuyuan-dalu.md |
 | [`work/qoderdesktop/`](work/qoderdesktop/) | PROJECT-REVIEW-QoderDesktop-Qoder-2026-10-27-gbe-assets.md · PROJECT-REVIEW-QoderDesktop-Qoder-2026-10-27-gbe-studio.md · PROJECT-REVIEW-QoderDesktop-Qoder-2026-10-27-lore.md · PROJECT-REVIEW-QoderDesktop-Qoder-2026-10-27-qiuyuan-dalu.md · PROJECT-REVIEW-QoderDesktop-Qoder-2026-10-27-qiuyuan-guild.md · PROJECT-REVIEW-QoderDesktop-Qoder-2026-10-27-ue-ai-ops.md |
+| [`work/qwenwork/`](work/qwenwork/) | PROJECT-REVIEW-QwenWork-QwenWork-2026-12-18-qiuyuan-dalu.md |
 | [`work/traecode/`](work/traecode/) | PROJECT-REVIEW-TraeCode-DeepSeek-V4.1-Flash-2026-10-19-all-repos.md · PROJECT-REVIEW-TraeCode-MiMo-V2.6-Flash-2026-10-27-gbe-assets.md · PROJECT-REVIEW-TraeCode-MiMo-V2.6-Flash-2026-10-27-gbe-studio.md · PROJECT-REVIEW-TraeCode-MiMo-V2.6-Flash-2026-10-27-qiuyuan-dalu.md · PROJECT-REVIEW-TraeCode-MiMo-V2.6-Flash-2026-10-27-qiuyuan-guild.md · PROJECT-REVIEW-TraeCode-MiMo-V2.6-Flash-2026-10-27-shezhiku.md · PROJECT-REVIEW-TraeCode-MiMo-V2.6-Flash-2026-10-27-ue-ai-ops.md |
-| [`work/workbuddy/`](work/workbuddy/) | PROJECT-REVIEW-WorkBuddy-DeepSeek-V4.1-Flash-2026-10-19-all-repos.md · PROJECT-REVIEW-WorkBuddy-DeepSeek-V4.1-Flash-2026-10-27-all-repos.md |
+| [`work/workbuddy/`](work/workbuddy/) | PROJECT-REVIEW-WorkBuddy-DeepSeek-V4.1-Flash-2026-10-19-all-repos.md · PROJECT-REVIEW-WorkBuddy-DeepSeek-V4.1-Flash-2026-10-27-all-repos.md · PROJECT-REVIEW-WorkBuddy-Hunyuan-2026-12-18-qiuyuan-dalu.md · PROJECT-REVIEW-WorkBuddy-Hunyuan-2026-12-18-review-fixes.md |
 | [`work/zcode/`](work/zcode/) | PROJECT-REVIEW-ZCode-GLM-5.3-Flash-2026-10-27-gbe-assets.md · PROJECT-REVIEW-ZCode-GLM-5.3-Flash-2026-10-27-gbe-studio.md · PROJECT-REVIEW-ZCode-GLM-5.3-Flash-2026-10-27-qiuyuan-dalu.md · PROJECT-REVIEW-ZCode-GLM-5.3-Flash-2026-10-27-qiuyuan-guild.md · PROJECT-REVIEW-ZCode-GLM-5.3-Flash-2026-10-27-shezhiku.md · PROJECT-REVIEW-ZCode-GLM-5.3-Flash-2026-10-27-ue-ai-ops.md |
 
 ## 三、外部源材料（一来源一文件夹 · `reviews/ext/`）

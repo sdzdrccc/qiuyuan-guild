@@ -1,6 +1,6 @@
 # 协议契约（Protocol Contract）
 
-> **层**：L3 游戏侧（本仓 `contracts/`）　|　**状态**：**v0.21**（2026-11-17 **配置列名归一到 `*_type` / `*_sec`** —— 大人「开工」：把 2026-10-26 裁定「类别一律 `*_type`」的**最后漏网**收干净 —— 配置表 `attack_kind`/`skill_kind`/`value_kind` → **`*_type`**、`cast_time` → **`cast_sec`**（时长与 `cooldown_sec`/`interval_sec` 同族），§6.1 与 §6.3 的 `attack_kind` 提法同步；★ **键名与语义未变，只改物理列名**；上一版 v0.20 = 2026-11-17 **面板名：`sp` 中文定名** —— 大人「sp中文，神识。spMax中文名神识上限」：§3.3.1 面板名「神识 SP 当前 / 上限」→ **「神识 / 神识上限」**（去缩写「SP」；★ 键名 `sp`/`spMax` 与派生口径一字未动）；上一版 v0.19 = 2026-11-17 **三路穿透 ＋ 道途·因果批** —— `ADR-0051`：§3.3.1 **删 `defBreak`（破防）**、**新增 `physPen` / `psiPen`**（与既有 `magPen` 成三路穿透，各作用于本路：从守方本路防御里扣点数）；★ 由大人「破防删掉，新加物理穿透，神念穿透属性，道途属性加因果」；上一版 v0.18 = 2026-11-17 **属性面板名统一全称** —— 大人「原先的改成物理攻击，法术攻击，物理防御，法术防御，攻击速度」：§3.3.1 面板名 `物攻`/`法攻`/`物防`/`法防`/`攻速` → **`物理攻击`/`法术攻击`/`物理防御`/`法术防御`/`攻击速度`**（★ **只改中文面板名，键名/语义/单位一字未动**）；上一版 v0.17 = 2026-11-17 **战斗扩展属性批** —— `ADR-0050`：§3.3.1 **新增六键** `lifesteal`（吸血率·%）/ `healPower`（治疗强度·%）/ `healAmount`（治疗量·点）/ `hpRegen` / `mpRegen` / `spRegen`（恢复速度·点/秒；`spRegen` 派生 = `spMax` × `sp_regen_ppm`）；★ 通用占位键 `regen` 由三条明细取代（该键从未进过本契约）；上一版 v0.16 = 2026-11-17 **神识属性改造批·同日修订** —— 大人「删神魂防御，改成神念防御，删神魂伤害」：**`divineSoulDef` → `psiDef`（神念防御）**、**`divineSoulDmg` 整键删除**（神念路无独立伤害加成，伤害只由 `psiAtk` 结算）、`divineSoul` 底子**不参与攻防**；上一版 v0.15 = 同日早先的神识属性改造批 —— `ADR-0049`：§3.3.1 神识族键全量改名（`shenshiIntensity`→**`spiritFocus`**、`shenshiFromRealm`→**`spiritFocusFromRealm`**、`shenshiCultivation`→**`spiritFocusCultivation`**、`shenshiPool`/`shenshiPoolMax`→**`sp`/`spMax`**）＋ **新增四键** `psiAtk` / `divineSoulDef` / `divineSoulDmg` / `divineSoul`；§5.1 角色对象同步；§3.4 `spell_effect` 的 `shenshiPool/shenshiPoolMax` → **`sp`/`spMax`**；§6.1 `detect` 资源键 → **`sp`**；§6.3 **三路攻击**（physical/magical/psychic）；补登记 `elemPen`→**`magPen`**（2026-11-16 大人裁）。上一版 v0.14 = 2026-10-27 寿元与速度口径批 —— `ADR-0046`：§3.3.1 **新增两键** `life` / `lifeMax`（剩余／上限，单位**年**；上限取数据契约 §4.2 `RealmConfig.life_max_years`），★ 并**销掉 §8 那条「寿元是否进一级面板」待办**；`attackSpeed` / `castSpeed` 从「M1 无来源 ⇒ `null`」改成「**系数，基准 1.00**，加成来源 = 功法 / 法宝（两条线都未落地 ⇒ M1 恒 **1.00**）」；★ 消息方向与其余字段一律未动；上一版 v0.13 = 2026-10-27 **神识境界段来源订正** —— `ADR-0045`：§3.3.1 境界段的来源由「数据契约 §4.1 两列现算」改为「**§4.2 `RealmConfig.shenshi_step` 一列 · 按台阶累加**」；`shenshiPoolMax` 注明系数现值 **1** ⇒ 上限即境界段；余量结算列名订正为 `shenshi_pool_updated_ms`。★ **字段集合、消息方向、单位一律未动**；上一版 v0.12 = 2026-10-27 **技术面补全** —— `ADR-0043`：§4 补 **REST 错误码表**（0/4000/4004/4401/4403/4409/4410/4412/4503/5000）、§1 补**连接限流**（20 条/秒 · 突发 40 · 超限丢弃）、公告/版本 / HUD 布局 / 储物佩戴 / 货币余额**标 deferred**；上一版 v0.11 = **sceneId 命名规范 ＋ `delete_character` 登记为 deferred** —— `ADR-0041`：`sceneId` = **小写 snake_case** `^[a-z][a-z0-9_]*$`、缺省 **`beizhen_huaiyin`**（与实现一致；原 `main_1` 是旧默认）；`ADR-0042`：**批准做**删除角色动作，**本期标 `deferred`**（身份取会话、`confirm: true` 二次确认）；上一版 v0.10 = 神识拆两段 · ADR-0037）
+> **层**：L3 游戏侧（本仓 `contracts/`）　|　**状态**：**v0.24**（2026-12-18 `ADR-0056` —— §2 请求类型补登 13 个服务端已实现但契约漏登记的动作 （`cultivate` / `equip_artifact` / `learn_technique` / `refine_artifact_seal` / `equip_technique` 等），补齐后服务端 44 动作 ↔ 契约请求表差集为零；**请求字段从服务端 struct 如实提取，身份字段 `characterId` 按 `ADR-0023` 不写进请求体**）。上一版 v0.23 = `ADR-0055` —— §3.3.1 补登 18 个服务端已下发但契约漏登记的键 （`xinmo`/`kuangzao`/`dandu`/`dmgReduce`/`controlPower`/`daotu`/`advanced` 等），补齐后服务端 72 键 ↔ 契约 72 键差集为零；**只登记既有事实，未引入新口径**）。上一版 v0.22 = `ADR-0054` —— §3.3.1 `elemAtk`/`elemRes` 传输形状订正：「下标数组」→ **16 个平铺标量键 `elemAtk0~7`/`elemRes0~7`**，与 §5.3、`data-contract` 及双端实现一致；**键集合与语义未变**，只消除契约自身矛盾）。上一版 v0.21 = **配置列名归一到 `*_type` / `*_sec`**（2026-11-17 —— 大人「开工」：把 2026-10-26 裁定「类别一律 `*_type`」的**最后漏网**收干净 —— 配置表 `attack_kind`/`skill_kind`/`value_kind` → **`*_type`**、`cast_time` → **`cast_sec`**（时长与 `cooldown_sec`/`interval_sec` 同族），§6.1 与 §6.3 的 `attack_kind` 提法同步；★ **键名与语义未变，只改物理列名**；上一版 v0.20 = 2026-11-17 **面板名：`sp` 中文定名** —— 大人「sp中文，神识。spMax中文名神识上限」：§3.3.1 面板名「神识 SP 当前 / 上限」→ **「神识 / 神识上限」**（去缩写「SP」；★ 键名 `sp`/`spMax` 与派生口径一字未动）；上一版 v0.19 = 2026-11-17 **三路穿透 ＋ 道途·因果批** —— `ADR-0051`：§3.3.1 **删 `defBreak`（破防）**、**新增 `physPen` / `psiPen`**（与既有 `magPen` 成三路穿透，各作用于本路：从守方本路防御里扣点数）；★ 由大人「破防删掉，新加物理穿透，神念穿透属性，道途属性加因果」；上一版 v0.18 = 2026-11-17 **属性面板名统一全称** —— 大人「原先的改成物理攻击，法术攻击，物理防御，法术防御，攻击速度」：§3.3.1 面板名 `物攻`/`法攻`/`物防`/`法防`/`攻速` → **`物理攻击`/`法术攻击`/`物理防御`/`法术防御`/`攻击速度`**（★ **只改中文面板名，键名/语义/单位一字未动**）；上一版 v0.17 = 2026-11-17 **战斗扩展属性批** —— `ADR-0050`：§3.3.1 **新增六键** `lifesteal`（吸血率·%）/ `healPower`（治疗强度·%）/ `healAmount`（治疗量·点）/ `hpRegen` / `mpRegen` / `spRegen`（恢复速度·点/秒；`spRegen` 派生 = `spMax` × `sp_regen_ppm`）；★ 通用占位键 `regen` 由三条明细取代（该键从未进过本契约）；上一版 v0.16 = 2026-11-17 **神识属性改造批·同日修订** —— 大人「删神魂防御，改成神念防御，删神魂伤害」：**`divineSoulDef` → `psiDef`（神念防御）**、**`divineSoulDmg` 整键删除**（神念路无独立伤害加成，伤害只由 `psiAtk` 结算）、`divineSoul` 底子**不参与攻防**；上一版 v0.15 = 同日早先的神识属性改造批 —— `ADR-0049`：§3.3.1 神识族键全量改名（`shenshiIntensity`→**`spiritFocus`**、`shenshiFromRealm`→**`spiritFocusFromRealm`**、`shenshiCultivation`→**`spiritFocusCultivation`**、`shenshiPool`/`shenshiPoolMax`→**`sp`/`spMax`**）＋ **新增四键** `psiAtk` / `divineSoulDef` / `divineSoulDmg` / `divineSoul`；§5.1 角色对象同步；§3.4 `spell_effect` 的 `shenshiPool/shenshiPoolMax` → **`sp`/`spMax`**；§6.1 `detect` 资源键 → **`sp`**；§6.3 **三路攻击**（physical/magical/psychic）；补登记 `elemPen`→**`magPen`**（2026-11-16 大人裁）。上一版 v0.14 = 2026-10-27 寿元与速度口径批 —— `ADR-0046`：§3.3.1 **新增两键** `life` / `lifeMax`（剩余／上限，单位**年**；上限取数据契约 §4.2 `RealmConfig.life_max_years`），★ 并**销掉 §8 那条「寿元是否进一级面板」待办**；`attackSpeed` / `castSpeed` 从「M1 无来源 ⇒ `null`」改成「**系数，基准 1.00**，加成来源 = 功法 / 法宝（两条线都未落地 ⇒ M1 恒 **1.00**）」；★ 消息方向与其余字段一律未动；上一版 v0.13 = 2026-10-27 **神识境界段来源订正** —— `ADR-0045`：§3.3.1 境界段的来源由「数据契约 §4.1 两列现算」改为「**§4.2 `RealmConfig.shenshi_step` 一列 · 按台阶累加**」；`shenshiPoolMax` 注明系数现值 **1** ⇒ 上限即境界段；余量结算列名订正为 `shenshi_pool_updated_ms`。★ **字段集合、消息方向、单位一律未动**；上一版 v0.12 = 2026-10-27 **技术面补全** —— `ADR-0043`：§4 补 **REST 错误码表**（0/4000/4004/4401/4403/4409/4410/4412/4503/5000）、§1 补**连接限流**（20 条/秒 · 突发 40 · 超限丢弃）、公告/版本 / HUD 布局 / 储物佩戴 / 货币余额**标 deferred**；上一版 v0.11 = **sceneId 命名规范 ＋ `delete_character` 登记为 deferred** —— `ADR-0041`：`sceneId` = **小写 snake_case** `^[a-z][a-z0-9_]*$`、缺省 **`beizhen_huaiyin`**（与实现一致；原 `main_1` 是旧默认）；`ADR-0042`：**批准做**删除角色动作，**本期标 `deferred`**（身份取会话、`confirm: true` 二次确认）；上一版 v0.10 = 神识拆两段 · ADR-0037）
 > **真源**：本文件。客户端与服务端**双向**只读消费。
 > **来源**：从 Codex 原型的 `MessageTypes` + `docs/03-protocol-and-api.md`（216 行）**提炼**，非新设计。
 > **战略地位**：服务端**重写 Go**（已定）时，**Java 侧最有价值的产出就是本契约**（协议 + 数据表）——那 22 个 Spring 服务会被丢弃，本契约不会。
@@ -86,6 +86,8 @@
 | `get_attributes` | `{characterId}` | 查询属性面板 |
 | `meditation_start` | `{characterId}` | 开始打坐（服务端累计 **2/s**，聚灵阵 **×2**） |
 | `meditation_stop` | `{characterId}` | 停止并结算（返回 `meditation_result` + `character_attributes`） |
+| `cultivate` | `{on}` | ★ 2026-12-18 `ADR-0056` 补登：开始/停止打坐，按经过时间结算修为（回 `cultivate_state` / `cultivate_fail`） |
+| `breakthrough_technique` | `{techniqueId}` | ★ 2026-12-18 `ADR-0056` 补登：已装配功法熟练度/感悟度满且灵力足 ⇒ 必成升一重（回 `technique_breakthrough` + 刷新功法/法术） |
 
 ### 2.4 战斗与法术
 
@@ -106,6 +108,13 @@
 | `enhance_item` | `{characterId, instanceId}` | 强化（消耗 1 强化石；按品质上限/成功率/降级/保底） |
 | `discard_item` | `{characterId, instanceId, quantity?}` | 丢弃 → **世界掉落物**（无主 + 坐标 = 角色当前位置；**不广播显示**） |
 | `claim_mail` | `{characterId, mailId}` | 领邮件附件入背包（**已领取拒绝**） |
+| `equip_artifact` | `{instanceId}` | ★ 2026-12-18 `ADR-0056` 补登：把已炼化法宝戴上法宝位（回背包快照） |
+| `unequip_artifact` | `{instanceId}` | ★ 2026-12-18 `ADR-0056` 补登：把法宝位实例退回背包（背包满则整笔拒绝） |
+| `use_artifact_skill` | `{instanceId, skillId}` | ★ 2026-12-18 `ADR-0056` 补登：释放法宝主动技能（回 `artifact_skill_result`） |
+| `refine_artifact_seal` | `{instanceId}` | ★ 2026-12-18 `ADR-0056` 补登：扣玄铁粉/强化石炼化本阶禁制，置 `seal_state=1`（回背包快照） |
+| `learn_technique` | `{instanceId}` | ★ 2026-12-18 `ADR-0056` 补登：读秘籍学功法（秘籍保留，回 `technique_learned` + 背包） |
+| `learn_spell` | `{instanceId}` | ★ 2026-12-18 `ADR-0056` 补登：读法术玉简学法术（玉简保留，回 `spell_learned` + 背包） |
+| `pickup_drop` | `{dropId, quantity}` | ★ 2026-12-18 `ADR-0056` 补登：按件数把地面掉落搬进背包（回背包快照） |
 
 ### 2.6 储物
 
@@ -125,6 +134,10 @@
 | `get_tasks` | `{characterId}` | 任务列表 |
 | `accept_task` | `{characterId, taskId}` | 接取 |
 | `claim_task` | `{characterId, taskId}` | 领奖（灵力 + 物品；**重复领取拒绝**） |
+| `equip_technique` | `{techniqueId, slotType, slotIndex}` | ★ 2026-12-18 `ADR-0056` 补登：把已学功法装到指定功法位（含换位/覆盖主修，回功法列表） |
+| `unequip_technique` | `{slotType, slotIndex}` | ★ 2026-12-18 `ADR-0056` 补登：卸下指定功法位功法（回功法列表） |
+| `get_technique_detail` | `{techniqueId}` | ★ 2026-12-18 `ADR-0056` 补登：查已学功法等级/熟练度/感悟度/下一重条件/已解锁法术 |
+| `get_spells` | `{}` | ★ 2026-12-18 `ADR-0056` 补登：下发已学法术列表与技能栏位上限 |
 
 ### 2.8 社交（聊天 / 好友）
 
@@ -225,13 +238,31 @@
 | `blockRate` / `blockReduce` | 格挡 / 格挡减伤 | `block_rate` / `block_reduce` | |
 | `moveSpeed` | 移速 | `speed` | |
 | `attackSpeed` / `castSpeed` | 攻击速度 / 施法速度 | ★ **基准 1.00**（v0.14 `ADR-0046`：语义 = **系数**，不是速度值） | 加成来源 = **功法（M6）／法宝（M5）**，两条线都未落地 ⇒ M1 恒发 **`1.00`**；★ 客户端见 1.00 就显示 1.00，**不许**当"没有这个数"去显「暂无来源」。★ 与 `moveSpeed`（境界裸值 100）**不是同一把尺**，不许互相顶替 |
-| `life` / `lifeMax` | 寿元**剩余 / 上限**（年） | `Role.life_current` ＋ §4.2 `RealmConfig.life_max_years` | ★ v0.14 `ADR-0046` 新增（销 §8「寿元是否进一级面板」待办）。★ 显示形态「剩余 / 上限」，**不画进度条**（寿元不是战斗中来回跳的资源）；★ 上限按**大境界**取（九境 120→6000 年），不按层 |
+| `life` / `lifeMax` | 寿元**剩余 / 上限**（年） | `Role.life` ＋ §4.2 `RealmConfig.life_max_years` | ★ v0.14 `ADR-0046` 新增（销 §8「寿元是否进一级面板」待办）。★ 显示形态「剩余 / 上限」，**不画进度条**（寿元不是战斗中来回跳的资源）；★ 上限按**大境界**取（九境 120→6000 年），不按层 |
 | `hp` / `mp` | 当前气血 / 灵力 | `Role.hp` / `Role.mp` | 面板要显示「当前 / 上限」，故一并给 |
 | `lifesteal` / `healPower` | 吸血率 / 治疗强度（**百分比**） | ★ **M1 无来源** ⇒ `null` | ★ 2026-11-17 `ADR-0050`：吸血 = 伤害按比例回气血（上游《物品体系总览》原词）；治疗强度 = 治疗法术加成（上游叫「治疗加成」） |
 | `healAmount` | 治疗量（**固定点数**） | ★ **M1 无来源** ⇒ `null` | ★ `ADR-0050`：与 `healPower` 分工 = 固定值 / 百分比；上游「治疗量」原为复盘统计口径，本键取「固定治疗数值」义 |
 | `hpRegen` / `mpRegen` | 气血 / 灵力恢复速度（**点/秒**） | ★ **M1 无来源** ⇒ `null` | ★ `ADR-0050`：上游只给概念不给数（回血/回灵靠丹药与技能） |
 | `spRegen` | 神识恢复速度（**点/秒**） | **派生** = `spMax` × `sp_regen_ppm` / 10000 | ★ `ADR-0050`：与 SP 池懒结算**同一份公式**，不另立常量 |
-| `elemAtk` / `elemRes`（**下标数组，各 8 项**）/ `magPen` | 二级 · 八系攻防与法术穿透（★ `magPen` = 2026-11-16 大人裁「元素穿透」改名，`ADR-0049` 补登记） | ★ **M1 无来源** | ★ 词根仍取 §7.2 的 `elemAtk0~7` / `elemRes0~7`，★ 但**传输形状是下标数组**（§7.2 自己写的「下标即灵根枚举」就是这个意思）⇒ 数组比 16 个平铺键少一半噪声，且下标语义不变。配置表无加成列，且双灵根取 `+20%/+10%` 还是 `+25%` **未裁** ⇒ 八个元素全 `null` |
+| `elemAtk0` / `elemAtk1` / `elemAtk2` / `elemAtk3` / `elemAtk4` / `elemAtk5` / `elemAtk6` / `elemAtk7` / `elemRes0` / `elemRes1` / `elemRes2` / `elemRes3` / `elemRes4` / `elemRes5` / `elemRes6` / `elemRes7`（**16 个平铺标量键，下标即灵根枚举**）/ `magPen` | 二级 · 八系攻防与法术穿透（★ `magPen` = 2026-11-16 大人裁「元素穿透」改名，`ADR-0049` 补登记） | ★ **M1 无来源** | ★ 词根取 §7.2 的 `elemAtk0~7` / `elemRes0~7`，★ **传输形状 = 16 个平铺标量键**（与 §5.3、`data-contract.md` §0 勘误一/§739 及双端实现一致；2026-12-18 `ADR-0054` 订正：此前误写「下标数组」与其余各处矛盾）。配置表无加成列，且双灵根取 `+20%/+10%` 还是 `+25%` **未裁** ⇒ 八个元素全 `null` |
+| `xinmo` | 心魔值 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `kuangzao` | 狂躁值 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `dandu` | 丹毒值 | ★ M1 恒 0 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 恒 0 |
+| `dmgReduce` | 减伤 | ★ M1 无来源 · 单位待上游确认 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 · 单位待上游确认 |
+| `controlPower` | 控制强度 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `controlResist` | 控制抗性 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `critDef` | 暴击防御 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `attackRange` | 攻击距离 | ★ M1 无来源 · 单位待上游确认 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 · 单位待上游确认 |
+| `schoolBonus` | 本门派加成 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `schoolResist` | 本门派抗性 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `bossBonus` | 对首领加成 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `bossResist` | 对首领抗性 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `skillBonus` | 技能加成 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `skillReduce` | 技能减伤 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `totalBonus` | 总加成 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `totalReduce` | 总减伤 | ★ M1 无来源 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 |
+| `advanced` | 进阶属性子对象（gengu/tipo/strength/qihai/shenfa/jingmai/xueqiao 七项） | ★ M1 无来源 · 子键同 §7.2 进阶 7 键 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 · 子键同 §7.2 进阶 7 键 |
+| `daotu` | 道途属性子对象（qiyun/comprehension/charm/reputation/merit/karma/yinguo/mingge/daoji/daoyun/daoxin 十一项） | ★ M1 无来源 · 子键同 §7.2 道途 6+ 键 | ★ 2026-12-18 `ADR-0054` 补登：服务端 `Attributes` 已下发该键，契约此前漏登记；★ M1 无来源 · 子键同 §7.2 道途 6+ 键 |
 | `equipment` | 已穿戴摘要 | ★ **M5** | M1 固定回**空数组**（★ 不是 `null` —— "没穿装备"与"没有装备系统"要能区分） |
 
 **三条硬口径**：
@@ -532,6 +563,9 @@ ID 格式 **`gong_<root>`**（`gong_jin` / `gong_mu` / `gong_shui` / `gong_huo` 
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| **v0.24** | **2026-12-18** | ★ **补登 13 个服务端动作**（`ADR-0056`）：§2 按语义补入成长/物品/功法三节；请求字段从服务端 struct 提取，身份字段按 `ADR-0023` 省略；服务端 44 ↔ 契约请求表差集归零 |
+| **v0.23** | **2026-12-18** | ★ **补登 18 个服务端已下发键**（`ADR-0055`）：§3.3.1 新增 `xinmo`/`kuangzao`/`dmgReduce`/`controlPower`/`critDef`/`schoolBonus`/`bossBonus`/`advanced`/`daotu` 等 18 键，补齐后服务端 72 ↔ 契约 72 差集为零；只登记既有事实，未引入新口径 |
+| **v0.22** | **2026-12-18** | ★ **传输形状订正**（`ADR-0054`）：§3.3.1 `elemAtk`/`elemRes` 由误写「下标数组」订正为 **16 个平铺标量键**，与 §5.3 / `data-contract` §739 / 双端实现一致；键集合与语义未变，仅消除契约内部矛盾 |
 | **v0.21** | **2026-11-17** | ★ **配置列名归一**（`T-0224` · 卡 `X-0090`）：`attack_kind` → **`attack_type`**（§6.1 `detect` 行、§6.3 三路口径同步）；同批 `skill_kind`/`value_kind` → `*_type`、`cast_time` → `cast_sec`；DB 侧 `qydl_role_equip_affix` / `qydl_role_artifact_affix` 的 `value_kind` → `value_type`（迁移 `0026`）。★ 键集合与语义未变。 |
 | **v0.20** | **2026-11-17** | ★ **面板名：`sp` 中文定名**（`ADR-0050` 追加 · 卡 `X-0089` §六）：§3.3.1 面板名「神识 SP 当前 / 上限」→ **「神识 / 神识上限」**。★ 键名、语义、派生口径、单位一律未动。 |
 | **v0.19** | **2026-11-17** | ★ **三路穿透 ＋ 道途·因果批**（`ADR-0051` · 卡 `X-0088`）：① §3.3.1 **删 `defBreak`**、**新增 `physPen` / `psiPen`**（`magPen` 既有）—— 三路穿透各作用于本路、从守方本路防御**扣点数**、不互串；② 原「`defBreak` 单位待裁」**结案＝点数**；③ 道途属性 **新增 `yinguo`（因果）**（面板包 `daotu` 子对象）。★ 未改消息方向 · 未改其它键语义。 |

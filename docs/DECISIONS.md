@@ -75,6 +75,10 @@
 | ADR-0050 | **战斗扩展属性批**：新增六键 —— 吸血率 `lifesteal`（%）· 治疗强度 `healPower`（%，上游叫「治疗加成」）· 治疗量 `healAmount`（点）· 气血/灵力/神识恢复速度 `hpRegen`/`mpRegen`/`spRegen`（点/秒，`spRegen` 派生 = `spMax` × `sp_regen_ppm`）；通用占位键 `regen` 删除（由三条明细取代） | `accepted` | 2026-11-17 | 大人「吸血率、治疗强度、治疗量、气血恢复速度、灵气恢复速度、神识恢复速度。这些属性看能不能加进修士属性和属性池」（下级 `T-0218` · 卡 `X-0087`） |
 | ADR-0051 | **三路穿透 ＋ 道途·因果批**：删 `defBreak`（破防）→ 新增 `physPen`（物理穿透，境界列 `phys_pen` 由 `def_break` 改名、值不动）与 `psiPen`（神念穿透，M1 无来源），与既有 `magPen` 成**三路穿透 —— 各作用于本路、从守方本路防御扣点数、不互串**；道途属性新增 `yinguo`（因果，道途第 11 项） | `accepted` | 2026-11-17 | 大人「破防删掉，新加物理穿透，神念穿透属性，道途属性加因果。改完后的顺序暴击率，暴击伤害，物理穿透，法术穿透，神念穿透。道途属性的顺序气运…道心」（下级 `T-0220` · 卡 `X-0088`） |
 | ADR-0052 | **词条池扩容至全属性**：`qydl_attr_pool_config` 49 → **63 行**，把 `spMax` ＋ 进阶 7 ＋ 道途 6 也开成随机词条；池行序按大人给定清单，`is_affix` 全 1 | `accepted` | 2026-11-17 | 大人「都加进属性池，顺序就按这个」（下级 `T-0222` · 卡 `X-0089`） |
+| ADR-0053 | **功法/法术体系取代旧口径**：七阶×四品（28 档）· 不产属性 · 无相克 · 异火无等级；功法重数由阶定（凡 3 / 进阶 9），突破走成功率 | `accepted` | 2026-12-13 | 大人 2026-12-13 裁定（下级 `T-0262` · `docs/game-design/TECHNIQUE-SPELL-SYSTEM.md`） |
+| ADR-0054 | **`elemAtk`/`elemRes` 传输形状订正**：`protocol-contract` §3.3.1 由误写「下标数组」订正为 **16 个平铺标量键 `elemAtk0~7`/`elemRes0~7`**，与 §5.3 / `data-contract` §739 / 双端实现一致；**键集合与语义未变** | `accepted` | 2026-12-18 | 2026-12-18 全仓审阅 X-0103 N-12 定位的契约内部矛盾；实现真源为双端一致，按「澄清性修订」对齐 |
+| ADR-0055 | **补登 18 个服务端已下发的属性键**：`protocol-contract` §3.3.1 新增 `xinmo`/`kuangzao`/`dandu`/`dmgReduce`/`controlPower`/`critDef`/`advanced`/`daotu` 等 18 键，服务端 72 ↔ 契约 72 差集归零；只登记既有事实 | `accepted` | 2026-12-18 | 2026-12-18 全仓审阅 N-11/N-13；dalu `ATTRIBUTE-NAMING.md` §4.5 早有补契约待办 |
+| ADR-0056 | **补登 13 个服务端已实现的动作**：`protocol-contract` §2 按语义补入 `cultivate`/`equip_artifact`/`learn_technique`/`refine_artifact_seal`/`equip_technique` 等；请求字段从服务端 struct 如实提取，身份字段按 `ADR-0023` 省略 | `accepted` | 2026-12-18 | 2026-12-18 全仓审阅 N-15；服务端 44 动作 ↔ 契约请求表差集归零 |
 
 > ★ **索引补记（2026-09-30）**：ADR-0019 / 0020 / 0021 上线时**漏登索引**（本表此前止于 ADR-0018）。
 > 本轮补三行 + 新增 ADR-0022 行 —— 表是**导航**，漏登 = 后人翻不到。
@@ -3016,3 +3020,60 @@ UE **5.9.0** 已装（`F:/zxc/Epic Games/UE_5.9` · `Build.version` = 5.9.0 / ch
 - ★ **契约正文尚未改**：`protocol-contract` / `data-contract` 的功法/法术档位与动作，另走 `reviews/X-0092.md` 提案待上游追认；**本 ADR 不改 `contracts/`**。
 - ★ 上游《品阶体系》2026-10-20 的 7×9 只对**物品**继续成立；功法/法术改 7×4 的部分，以本 ADR 为准（差异表见 dalu `TECHNIQUE-SPELL-SYSTEM.md` §16）。
 - ★ 走火入魔 / 属性惩罚 / 心境、契合度乘区、功法位装备、进阶 / 推衍 / 互补均为**后续**，不在本 ADR 的已落范围。
+
+## ADR-0054 —— `elemAtk`/`elemRes` 传输形状订正：下标数组 → 16 平铺标量键
+
+- **状态**：`accepted`（2026-12-18）
+- **来源**：2026-12-18 全仓审阅（并行源材料 `reviews/work/minimax/PROJECT-REVIEW-MiniMax-M3.1-Flash-2026-12-18-qiuyuan-dalu.md` N-12）定位的协议契约内部矛盾
+- **下游**：`qiuyuan-dalu` 服务端 `server/internal/game/attribute.go`（`ElemAtk0~7`/`ElemRes0~7`）、客户端 `QYDLMessage.cpp`（逐键读 16 标量）
+- **取代**：`protocol-contract` §3.3.1 旧「**传输形状是下标数组**」表述
+
+### 裁决
+
+1. **传输形状 = 16 个平铺标量键** `elemAtk0~7` / `elemRes0~7`（下标即灵根枚举：金木水火土风雷冰），**不是**下标数组。
+2. 依据一致性：协议契约 §5.3、`data-contract.md` §0 勘误一 / §739、服务端 Attributes 结构体、客户端消息解析**四处均已按平铺标量键实现**；只有 §3.3.1 一处文字落后。
+3. **键集合与语义未变、下标语义未变** —— 本 ADR 是澄清性修订（消除契约自身矛盾），不是新口径，不推翻任何既有裁定。
+
+### 影响 / 边界
+
+- 契约：`protocol-contract` v0.21 → **v0.22**（§3.3.1 表述订正 + 版本表）；`data-contract` **不动**（本就正确）。
+- ★ 其余审阅发现的契约缺口（键集合 72vs40、`§7.2` 缺键、`Role` 列名、13 动作、提案号冲突）**不在本 ADR 范围** —— 那些涉及新口径裁定，另开 ADR 逐条处理。
+
+## ADR-0055 —— 补登 18 个服务端已下发的属性键（契约 §3.3.1）
+
+- **状态**：`accepted`（2026-12-18）
+- **来源**：2026-12-18 全仓审阅 N-11/N-13（服务端 `Attributes` 实发 72 键，契约 §3.3.1 仅 54 键）；dalu `docs/project/ATTRIBUTE-NAMING.md` §4.5 早有「把服务端已下发但契约没登记的键补进契约」待办
+- **下游**：`qiuyuan-dalu` 服务端 `server/internal/game/attribute.go`
+- **取代**：无 —— 本 ADR 是补登，不推翻任何既有口径
+
+### 裁决
+
+1. **补登 18 键**：`xinmo` / `kuangzao` / `dandu` / `dmgReduce` / `controlPower` / `controlResist` / `critDef` / `attackRange` / `schoolBonus` / `schoolResist` / `bossBonus` / `bossResist` / `skillBonus` / `skillReduce` / `totalBonus` / `totalReduce` / `advanced` / `daotu`。
+2. **只登记既有事实**：全部键服务端 `Attributes` 已在下发，契约此前漏登记。凡真源未给单位/来源者，契约如实标「M1 无来源 · 单位待上游确认」，**不编造口径**。
+3. `advanced` / `daotu` 是**子对象**（进阶 7 项 / 道途 11 项），子键沿用 §7.2 已登记键，不另立新词根。
+4. 补登后服务端 72 键 ↔ 契约 72 键**差集为零**。
+
+### 影响 / 边界
+
+- 契约：`protocol-contract` v0.22 → **v0.23**（§3.3.1 +18 键 + 版本表）；`data-contract` **不动**。
+- ★ 面板结构体 `FQYDLRoleAttributes` 仍是**消费方子集**（39 字段），未消费这 18 键属合法状态；dalu `check-contract-fields.js` 的 D3+ 将其显式列为「服务端下发但面板未读」，不是错误。
+- ★ N-14（`Role` 三列名同步）已在 `data-contract` 就地修正；N-15（13 动作）、N-16（提案号段）另走后续，不在本 ADR 范围。
+
+## ADR-0056 —— 补登 13 个服务端已实现的动作（契约 §2）
+
+- **状态**：`accepted`（2026-12-18）
+- **来源**：2026-12-18 全仓审阅 N-15（服务端注册 44 动作，契约 §2 请求表仅 41；13 个只在服务端有）
+- **下游**：`qiuyuan-dalu` `server/internal/game/handler.go` · `server/internal/game/technique.go` · `server/internal/item/handler.go` · `server/internal/item/actions.go`
+- **取代**：无 —— 本 ADR 是补登，不推翻既有口径
+
+### 裁决
+
+1. **补登 13 动作**：`cultivate` / `breakthrough_technique` / `equip_artifact` / `unequip_artifact` / `use_artifact_skill` / `refine_artifact_seal` / `learn_technique` / `learn_spell` / `pickup_drop` / `equip_technique` / `unequip_technique` / `get_technique_detail` / `get_spells`，按语义分入 §2.3 成长 / §2.5 物品与装备 / §2.7 功法与任务。
+2. **请求字段从服务端 struct 如实提取**（`cultivateReq` / `artifactReq` / `equipTechniqueReq` / `useReq` 等），不编造。
+3. ★ **身份字段 `characterId` 不写进请求体** —— 按 `ADR-0023` ①，身份一律以会话为准；服务端 struct 里残留的 `characterId` 是废弃字段，不是契约要求。
+4. `refine_artifact_seal` 有完整实现（`item/actions.go:320`），此前只是**文档零登记**，不是「未实现」；本次补登消除该误判。
+
+### 影响 / 边界
+
+- 契约：`protocol-contract` v0.23 → **v0.24**（§2 +13 动作 + 版本表）；`data-contract` **不动**。
+- ★ N-16（dalu 提案自造占位号 29/31 份）**不在本 ADR 范围** —— 涉及 29 个文件回填与号段指派，另开专项。
